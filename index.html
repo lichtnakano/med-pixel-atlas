@@ -1,0 +1,1216 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e0f7f3">
+<title>医学ドット絵図鑑 | Med Pixel Atlas</title>
+<meta name="description" content="医学スライド・教材・ゲーム向けの動くドット絵図鑑。日本語と英語で検索して透過PNG、GIF、スプライトシート、HTML・JSで利用できます。CC0 1.0。">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#182c40;--soft:#55687d;--teal:#007e77;--sea:#006d6a;--wash:#e1f7f2;--stroke:#d5dfe5;--mono:Consolas,'Courier New',monospace}
+body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,sans-serif;color:var(--ink);background:#f8fafb}
+button,input,select,textarea{font:inherit;color:inherit}button,a,select{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button{border:0;background:transparent;padding:0;font-weight:650;cursor:pointer}a{color:var(--teal);text-underline-offset:3px}button:disabled{opacity:.38;cursor:default}
+:focus-visible{outline:3px solid #00a887;outline-offset:3px}
+svg{display:inline-block;flex:none;vertical-align:middle;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;fill:none;width:19px;height:19px}
+canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated}
+.wrap{width:min(1248px,92%);margin:auto}
+.row,.brand,nav,header .wrap,.pill,.tabs,.finder,.counter,.actions,.badge,.flex,.btn,.foot,.fav{display:flex;align-items:center}
+header{background:white;border-bottom:1px solid #c6e5e2}header .wrap{justify-content:space-between;height:68px}
+.brand{gap:12px;color:var(--ink);text-decoration:none}#mark{width:38px;height:38px}#wordmark{width:229px;max-width:50vw}
+nav{gap:24px;font-size:14px;font-weight:650}
+nav a,nav button{display:flex;align-items:center;gap:7px;color:var(--ink);text-decoration:none}
+nav a:hover,nav button:hover{color:var(--teal)}
+.fav{padding:8px 12px;border:1px solid #c6d4db;border-radius:8px;background:white;gap:7px}
+.fav span:last-child{border-radius:4px;background:#eff3f6;font:700 13px/20px var(--mono);min-width:21px;text-align:center;padding:0 4px}
+.fav[aria-pressed=true],.fav[aria-pressed=true] span:last-child{background:#ffeaf0;border-color:#e89bb1;color:#ae2554}
+.hero{background:linear-gradient(100deg,#e3f8f3 0%,#ddf7f4 49%,#b2e9f0 100%);border-bottom:1px solid #bfdedb;overflow:hidden;position:relative}
+.hero .wrap{position:relative;display:flex;isolation:isolate;align-items:center;min-height:221px}
+#scene{height:100%;width:auto;position:absolute;right:calc((100% - 100vw)/2);bottom:0;z-index:-1}
+.intro{padding:29px 0 30px}
+h1,h2,p{margin:0}h1{font-weight:900;font-family:"Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;letter-spacing:.035em;font-size:clamp(32px,3.05vw,46px);line-height:1.36;color:#162e42}
+.intro p{margin:9px 0 17px;letter-spacing:.008em;font-weight:500;color:#354f60;font-size:16px}
+.badge{gap:10px;color:#185757;font-size:13px;font-weight:700}
+.badge a{font:800 13px/23px var(--mono);color:white;letter-spacing:.04em;background:var(--sea);border-radius:4px;text-decoration:none;padding:0 9px}
+.heroStats{font:700 13px var(--mono);margin-bottom:7px;letter-spacing:.07em;color:#04766d}
+main{padding:26px 0 44px}
+.finder{gap:24px;justify-content:space-between}
+.search{background:white;display:flex;align-items:center;gap:12px;padding:0 15px;border:1.5px solid #bfced7;box-shadow:0 2px #e9eef1;border-radius:10px;min-width:200px;height:51px;flex:1}
+.search svg{color:#506679;width:21px;height:21px}
+.search:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px #15bdaa26}
+input[type=search]{width:100%;border:0;min-width:0;outline:0;background:none;font-size:15px}
+input::placeholder{color:#758598}
+kbd{color:#607487;border:1px solid var(--stroke);padding:2px 7px;border-radius:4px;background:#f8fafb;font:14px var(--mono)}
+.tabs{padding:4px;background:#e9eff2;border-radius:10px;gap:3px;border:1px solid #dbe4e8}
+.tabs button{border:1px solid transparent;display:flex;align-items:center;justify-content:center;gap:7px;height:41px;padding:0 13px;border-radius:7px;font:700 14px var(--mono);color:#435468}
+.tabs button canvas{width:28px;height:28px}
+.tabs button:hover{background:#fff9}
+.tabs button[aria-pressed=true]{background:white;color:var(--teal);border-color:#1c998f;box-shadow:0 2px 3px #01494122}
+#cats{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0 0;padding-bottom:20px;border-bottom:1px solid #dfe7eb}
+.pill{white-space:nowrap;gap:8px;border:1px solid var(--stroke);border-radius:999px;padding:8px 16px;background:white;color:#384b60;font-size:14px}
+.pill svg{width:18px;height:18px}
+.pill:hover,.btn:hover,.fav:hover{background:#eaf9f6;border-color:#76bfb6}
+.pill[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+.counter{justify-content:space-between;gap:10px;margin:19px 0 16px}
+#result{font-weight:700;font-size:16px}#result strong{font:800 21px var(--mono)}
+#result small{color:var(--soft);font-weight:500;font-size:13px;border-left:1px solid var(--stroke);padding-left:14px;margin-left:14px}
+.actions{gap:20px;font-size:14px}
+#motion{display:flex;align-items:center;gap:8px;font-weight:600;color:#3a4e61}
+.switch{width:33px;height:19px;border-radius:12px;background:#92a3af;display:block;padding:3px}
+.switch:after{content:"";display:block;width:13px;height:13px;border-radius:50%;background:white;box-shadow:0 1px 3px #0003}
+[aria-checked=true] .switch{background:#03897e}
+[aria-checked=true] .switch:after{transform:translateX(14px)}
+select{appearance:none;border:1px solid var(--stroke);border-radius:7px;background:white;padding:6px 29px 6px 11px;cursor:pointer;font-weight:600;min-width:70px}
+.select{position:relative;display:inline-flex;align-items:center}
+.select:after{content:'';width:6px;height:6px;transform:rotate(45deg);border-right:1.5px solid;border-bottom:1.5px solid;position:absolute;right:13px;top:calc(50% - 5px);pointer-events:none}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.card{position:relative;border:1px solid var(--stroke);border-radius:12px;box-shadow:0 2px 2px #29475e08;background:white;min-width:0;transition:border-color .15s,box-shadow .15s,transform .15s}
+.card:hover,.card:focus-within{border-color:#4ab5ab;box-shadow:0 4px 12px #14354812;transform:translateY(-2px)}
+.pick{width:100%;border-radius:inherit;display:block;text-align:left;overflow:hidden}
+.art{display:grid;place-items:center;position:relative;aspect-ratio:1.24;background-color:#f2f7f8;background-image:radial-gradient(#d9e4e8 1px,transparent 1px);background-size:12px 12px;background-position:center;border-bottom:1px solid #e5edef}
+.art canvas{position:absolute;width:61%;max-height:87%;aspect-ratio:1;object-fit:contain;top:14%}
+.num{position:absolute;left:12px;top:11px;font:600 12px var(--mono);color:#60768a;letter-spacing:.04em}
+.like{position:absolute;display:grid;place-items:center;width:34px;height:34px;right:4px;top:3px;border-radius:7px;color:#627989}
+.like:hover{background:white;color:#da4267}
+.like[aria-pressed=true],.fav[aria-pressed=true]{color:#c82b57}
+[aria-pressed=true] .heart{fill:#f45b7d;stroke:#d73961}
+.label{display:block;padding:12px 13px 14px}
+.label b,.label small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.label b{font-size:16px;font-weight:750;line-height:1.5}.label small{margin-top:2px;color:#5a7082;font-weight:450;font-size:13px;line-height:1.4}
+#empty{text-align:center;padding:64px 0;color:var(--soft)}#empty button{margin:16px auto}
+.btn{gap:7px;justify-content:center;padding:10px 14px;border:1px solid #c6d5df;background:white;border-radius:8px;font-size:14px;min-height:41px}
+.primary,.primary:hover{color:white;background:var(--teal);border-color:var(--sea)}.primary:hover{background:#006d6a}
+footer{background:white;border-top:1px solid var(--stroke)}.foot{padding:24px 0;gap:14px;justify-content:space-between;font-size:13px;color:var(--soft);flex-wrap:wrap}
+.foot button{color:var(--teal)}
+dialog{color:inherit;width:min(850px,94vw);max-width:none;max-height:94dvh;border:1px solid #ccd9dd;border-radius:16px;padding:0;box-shadow:0 20px 100px #0b243742;overscroll-behavior:contain}
+dialog::backdrop{background:#112b42a3;backdrop-filter:blur(3px)}
+body:has(dialog[open]){overflow:hidden}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 21px;border-bottom:1px solid var(--stroke);font-weight:700}
+.head .row{gap:12px}
+.head .like,.head .btn{position:static;width:35px;min-height:35px;padding:5px;background:white;border-radius:7px}
+.head .like:hover,.head .btn:hover{background:#eef5f6}
+.columns{display:grid;grid-template-columns:1.15fr 1fr;gap:25px;padding:22px}
+.stage{position:relative;display:flex;min-width:0;height:326px;overflow:auto;scrollbar-width:thin;border:1px solid var(--stroke);border-radius:10px}
+.checker{background-color:white;background-image:conic-gradient(#e7edf1 25%,transparent 0 50%,#e7edf1 0 75%,transparent 0);background-size:20px 20px}
+#big{max-width:none;max-height:none;flex:none;align-self:flex-start;margin:auto}.columns>div{min-width:0}.columns{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.flex{justify-content:space-between;gap:8px}
+.controls{margin:13px 0 0;font-size:13px}
+.controls .row,.details .row{gap:7px}
+.swatch{height:25px;width:25px;border-radius:50%;border:1px solid #bbcad3;position:relative}
+.swatch[aria-pressed=true]{outline:2px solid var(--teal);outline-offset:2px}
+#tint{padding:0;border:0;opacity:0;position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+#zoom{font-family:var(--mono)}
+#frame{flex:1;min-width:40px;accent-color:var(--teal);cursor:pointer}
+#framenum{font:13px var(--mono);white-space:nowrap}
+.ctrl{width:29px;height:30px;background:#edf3f4;border-radius:6px;display:grid;place-items:center}
+.details{min-width:0}
+.details h2{font-size:25px;font-weight:800;line-height:1.4}
+#eng{color:var(--soft);font-size:15px;margin-top:2px}
+.meta{color:var(--teal);font:700 13px var(--mono);margin:12px 0 18px}
+#dStyles{padding:3px;gap:2px;justify-content:space-between}
+#dStyles button{font-size:12px;padding:0 6px;height:33px;flex:1}
+.exportHead{margin:18px 0 12px;font-weight:700;font-size:15px}
+.exportHead select{font:13px var(--mono)}
+.exports{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.exports .btn{padding:10px 5px;font-size:13px}
+#sheet{grid-column:1/-1}
+.license{font-size:12px;line-height:1.8;margin-top:14px;color:var(--soft)}
+.dialogFoot{background:#f7fafb;border-top:1px solid var(--stroke);padding:12px 20px;font-size:13px}
+.dialogFoot button{display:flex;align-items:center;gap:6px}
+#message{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);max-width:90vw;width:max-content;color:white;background:var(--ink);border-radius:9px;padding:12px 20px;box-shadow:0 4px 10px #1322321a;font-size:14px;z-index:6}
+#help,#manual{max-width:560px}.helpBody{padding:22px 24px 26px;line-height:1.85;font-size:14px}.helpBody p+p{margin-top:13px}.helpBody textarea{width:100%;height:150px;margin-top:16px}
+#totop{position:fixed;bottom:18px;right:18px;background:white;border:1px solid var(--stroke);border-radius:50%;height:40px;width:40px;box-shadow:0 3px 10px #193d4f1a}
+[hidden]{display:none!important}
+@media(min-width:1540px){#scene{right:-8%;mask-image:linear-gradient(to right,transparent,#000 21%,#000 90%,transparent)}}
+@media(max-width:1190px){.tabs button{padding:0 8px;gap:4px}.finder{gap:16px}.pill{padding:8px 12px;font-size:13px}.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:15px}.hero .wrap{min-height:204px}#scene{height:92%}.intro p{font-size:15px}}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.finder{display:grid;grid-template-columns:100%}.tabs button{flex:1}.intro p{max-width:360px;font-size:14px}#scene{height:80%;right:-4.4%}.hero .wrap{min-height:188px}#wordmark{width:190px}nav{gap:14px}.intro{padding:24px 0}.brand{gap:9px}#cats{margin-top:14px;flex-wrap:nowrap;overflow:auto;scrollbar-width:thin;padding:4px 3px 14px}.heroStats{font-size:11px}.label b{font-size:15px}}
+@media(max-width:790px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}#scene{height:66%;right:-4.4%}.hero .wrap{min-height:177px}.intro p{font-size:13px}.badge{font-size:11px}.intro h1{font-size:30px}.columns{grid-template-columns:1fr;gap:19px;padding:16px}.stage{height:242px}#detail{max-width:480px}.details h2{font-size:21px}.head{padding:10px 16px}.meta{margin:7px 0 12px}.exportHead{margin:13px 0 9px}nav .txt{display:none}nav button,nav a{height:36px}nav svg{width:21px;height:21px}.fav{padding:6px 9px}.btn{font-size:13px}.counter{margin:14px 0}.badge{gap:6px}#result small{display:none}}
+@media(max-width:640px){header .wrap{height:56px}#mark{width:29px;height:29px}#wordmark{width:161px}nav{gap:11px}.hero .wrap{align-items:flex-start;min-height:232px}.intro{padding:20px 0}.intro p{margin:5px 0 9px}.intro h1{font-size:28px}.heroStats{display:none}#scene{height:auto;width:100%;right:-4.4%;bottom:0;max-height:132px}.badge a{font-size:11px;line-height:19px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.search{height:46px;gap:8px;padding:0 11px}input[type=search]{font-size:16px}input::placeholder{font-size:13px}kbd{display:none}.tabs{gap:2px;padding:3px}.tabs button{padding:0 3px;flex-direction:column;font-size:11px;gap:1px;height:53px}.tabs button canvas{width:25px;height:25px}main{padding-top:16px}.finder{gap:12px}#cats{margin:10px -4.3% 0;padding:3px 4% 12px;gap:7px;scrollbar-width:none}.pill{font-size:12px;padding:7px 11px;gap:5px}.pill svg{width:15px;height:15px}.actions{gap:12px;font-size:12px}.counter{gap:5px}#result{font-size:13px}#result strong{font-size:17px}.label{padding:9px 10px}.label b{font-size:14px}.label small{font-size:12px}.art{aspect-ratio:1.23}.art canvas{width:61%;top:16%}.num{top:8px;left:9px;font-size:11px}.like{top:0;right:0}.like svg{width:17px;height:17px}#motion{gap:5px}.select select{font-size:12px;padding:6px 21px 6px 8px}.select:after{right:9px}.foot{font-size:12px}.controls{gap:5px}#dStyles button{font-size:11px}#dStyles{flex-direction:row}.dialogFoot{padding:12px}.head .row{gap:7px}.head{font-size:13px}.license{font-size:11px}.details .btn{font-size:12px}}
+@media(max-width:390px){#wordmark{width:138px}nav{gap:9px}.hero .wrap{min-height:216px}.intro p{font-size:12px}.actions{gap:8px}#motion{font-size:11px}.switch{width:29px;height:17px}.switch:after{width:11px;height:11px}[aria-checked=true] .switch:after{transform:translateX(12px)}#result{font-size:12px}.tabs button{font-size:10px}.controls .row{white-space:nowrap;gap:5px}.controls .swatch{width:22px;height:22px}.controls{font-size:12px}.columns{padding:12px}.grid{gap:9px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" aria-label="Med Pixel Atlas ホーム" href="./" id="home"><canvas id="mark" width="21" height="21"></canvas><canvas id="wordmark" height="10"></canvas></a>
+<nav><button id="guide" aria-label="使い方"><i data-ico="help"></i><span class="txt">使い方</span></button>
+<a href="https://github.com/lichtnakano/med-pixel-atlas" target="_blank" rel="noopener" aria-label="GitHub"><i data-ico="code"></i><span class="txt">GitHub</span></a>
+<button class="fav" id="saved" aria-label="お気に入り" aria-pressed="false"><i data-ico="heart"></i><span class="txt">お気に入り</span><span id="nSaved">0</span></button>
+</nav></div></header>
+<section class="hero"><div class="wrap">
+<div class="intro"><div class="heroStats" id="stats"></div>
+<h1>医学ドット絵図鑑</h1>
+<p>スライド・教材・ゲームに使える、動く医学素材。</p>
+<div class="badge"><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja" target="_blank" rel="noopener">CC0 1.0</a>無料・商用利用可・クレジット不要</div></div>
+<canvas id="scene" width="316" height="90" aria-hidden="true"></canvas>
+</div></section>
+<main class="wrap">
+<div class="finder"><label class="search"><i data-ico="search"></i><input type="search" id="search" placeholder="日本語・英語で検索（例：心臓、ECG）" autocomplete="off" aria-label="モチーフを日本語・英語で検索"><kbd>/</kbd></label>
+<div class="tabs" id="styles" role="group" aria-label="スタイルを一括変更"></div></div>
+<div id="cats" role="group" aria-label="カテゴリ"></div>
+<div class="counter"><div id="result" aria-live="polite"></div><div class="actions"><button id="motion" role="switch"><span class="switch"></span>アニメ再生</button><label class="select"><select id="sort" aria-label="並び順"><option value="pick">おすすめ順</option><option value="id">番号順</option><option value="ja">名前順</option></select></label></div></div>
+<div id="grid" class="grid"></div>
+<section id="empty" hidden><p id="none"></p><button class="btn" id="reset">すべての素材を表示</button></section>
+<noscript>この図鑑の表示には JavaScript を有効にしてください。</noscript>
+</main>
+<footer><div class="wrap foot"><span>Med Pixel Atlas　·　CC0 1.0　無料・商用利用可・クレジット不要</span><button id="offline">オフライン版 HTML を保存 ↓</button></div></footer>
+<button id="totop" hidden aria-label="ページ上部へ"><i data-ico="up"></i></button>
+<dialog id="detail" aria-labelledby="title">
+<div class="head"><div class="row"><span id="serial"></span><span id="cat"></span></div><div class="row"><button id="saveOne" class="like" aria-label="お気に入りに追加"><i data-ico="heart"></i></button><button class="btn" data-close aria-label="閉じる"><i data-ico="close"></i></button></div></div>
+<div class="columns">
+<div><div class="stage checker" id="stage"><canvas id="big"></canvas></div>
+<div class="flex controls"><div class="row"><button id="play" class="ctrl" aria-label="再生"></button><button id="nextFrame" class="ctrl" aria-label="1コマ進む"><i data-ico="step"></i></button></div><input type="range" min="0" max="23" step="1" value="0" id="frame" aria-label="フレーム"><span id="framenum">01 / 24</span></div>
+<div class="flex controls"><div class="row" id="swatches">背景　<button class="swatch checker" data-bg="" aria-label="透過" aria-pressed="true"></button><button class="swatch" style="background:white" data-bg="#ffffff" aria-label="白"></button><button class="swatch" style="background:#172940" data-bg="#172940" aria-label="紺"></button><label class="swatch" style="background:conic-gradient(#ff9f80,#ffde6c,#6cdeb1,#5aabee,#a98dec,#ff9f80)" title="好きな色を選ぶ"><input id="tint" type="color" value="#ddf1e5" aria-label="背景色を選ぶ"></label></div>
+<label class="row">拡大<span class="select"><select id="zoom" aria-label="プレビュー倍率"><option value="0">自動</option><option value="1">1×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option><option value="6">6×</option><option value="8">8×</option></select></span></label></div></div>
+<div class="details"><h2 id="title"></h2><p id="eng" lang="en"></p><p id="meta" class="meta"></p>
+<div class="tabs" id="dStyles" role="group" aria-label="スタイルを変更"></div>
+<div class="flex exportHead">書き出し<label class="select"><select id="scale" aria-label="書き出しサイズ"></select></label></div>
+<div class="exports">
+<button class="btn primary" id="png"><i data-ico="down"></i>透過 PNG</button>
+<button class="btn primary" id="gif"><i data-ico="down"></i>アニメ GIF</button>
+<button class="btn" id="sheet"><i data-ico="grid"></i>スプライトシート PNG（6列×4行）</button>
+<button class="btn" id="htmlCopy"><i data-ico="copy"></i>HTML コピー</button>
+<button class="btn" id="jsCopy"><i data-ico="copy"></i>JS コピー</button>
+</div>
+<p class="license">PNG は表示中のコマを保存します。背景色はプレビュー専用です。<br>CC0 1.0　商用利用可・クレジット不要</p>
+</div></div>
+<div class="flex dialogFoot"><button id="prev"><i data-ico="left"></i>前の素材</button><span id="pos"></span><button id="next">次の素材<i data-ico="right"></i></button></div>
+</dialog>
+<dialog id="help" aria-labelledby="helpTitle"><div class="head"><h2 id="helpTitle">使い方</h2><button class="btn" data-close aria-label="閉じる"><i data-ico="close"></i></button></div>
+<div class="helpBody"><p><b>素材を探す</b><br>日本語・英語の名前や略称で検索できます。カテゴリや画風を選び、絵を押して拡大します。ハートでこのブラウザのお気に入りに登録できます。</p>
+<p><b>スライドや教材に貼る</b><br>一時停止とコマ送りで好きな場面を選び、透過 PNG を保存します。動きを残すにはアニメ GIF を選びます。表示は模式図です。診断や計測には使用できません。</p>
+<p><b>ゲームや Web に組み込む</b><br>シートには左上から右へ、24コマを6列×4行で収録します。HTML はそのまま貼り付けられます。JS はページの本文が読み込まれた後に実行してください。</p>
+<p><b>キーボード</b><br>「/」で検索、詳細表示中はスペースで再生・停止、左右キーで素材を切り替え、Esc で閉じます。</p>
+<p><a href="https://creativecommons.org/publicdomain/zero/1.0/deed.ja" target="_blank" rel="noopener">CC0 1.0</a>　無料・商用利用可・クレジット不要</p></div></dialog>
+<dialog id="manual" aria-labelledby="copyTitle"><div class="head" id="copyTitle">コードを手動でコピー<button data-close class="btn" aria-label="閉じる"><i data-ico="close"></i></button></div><div class="helpBody">選択したコードをコピーしてください。<textarea readonly id="source" aria-label="コード"></textarea></div></dialog>
+<div id="message" role="status" hidden></div>
+<script id="atlas-core">
+// All coordinates are in a 64-unit square. Paint into a logical pixel buffer first.
+const styles=[['16bit',64],['8bit',40],['1bit',64],['Pastel',72],['Blueprint',80]];
+const groups=['解剖・臓器','細胞・組織・発生','微生物・免疫','外科・手技','医療機器・検査','薬剤・臨床'];
+function raster(draw,style,frame){
+ const size=[64,40,64,72,80][style],s=size/64,buf=new Uint8Array(size*size);
+ const K=1,W=12,R=20,P=28,B=36,C=44,G=52,Y=60,O=68,V=76,S=84,H=92,D=100,M=108,A=116;
+ const {sin,cos,PI,sqrt,round,min,max,abs,atan2,hypot}=Math,TAU=PI*2;
+ const a=(frame%24+24)%24/24,r=a*TAU,i=sin(r),j=cos(r),h=(1-j)/2;
+ const tone=(c,n)=>c<2?c:(c&~7)+max(2,min(6,(c&7)+n));
+ const valid=(...v)=>{for(const x of v)if(!Number.isFinite(x))throw Error('Non-finite coordinate: '+x)};
+ function oval(x,y,w,v,c,shade){
+   valid(x,y,w,v,c); if(w<0||v<0)throw Error('Invalid radius');
+   x=x*s-.5;y=y*s-.5;w=max(.56,w*s);v=max(.56,v*s);
+   let seen=false;
+   for(let k=max(0,Math.ceil(y-v));k<=min(size-1,y+v);k++){
+    const dy=(k-y)/v,len=w*sqrt(max(0,1-dy*dy));
+    for(let m=max(0,Math.ceil(x-len));m<=min(size-1,x+len);m++){
+     const dx=(m-x)/w,dd=dx*dx+dy*dy,lit=dx*.52+dy*.7+dd*.42;
+     buf[k*size+m]=shade?tone(c,lit>.98?-2:lit>.43?-1:lit<-.31?1:0):c;seen=true
+    }
+   }
+   if(!seen&&round(x)>=0&&round(y)>=0&&round(x)<size&&round(y)<size)buf[round(y)*size+round(x)]=c;
+ }
+ const d=(x,y,w,v,c)=>oval(x,y,w,v,c,false);
+ function e(x,y,w,v,c,o=K){if(o)d(x,y,w+1.35,v+1.35,o);oval(x,y,w,v,c,true)}
+ function box(x,y,w,v,c){
+   valid(x,y,w,v,c);const x1=max(0,round(x*s)),x2=min(size,max(x1+1,round((x+w)*s)));
+   if(x2<=x1)return;
+   for(let k=max(0,round(y*s));k<min(size,max(round(y*s)+1,round((y+v)*s)));k++)buf.fill(c,k*size+x1,k*size+x2)
+ }
+ function b(x,y,w,v,c,o=K){
+   if(o){box(x-1.3,y,w+2.6,v,o);box(x,y-1.3,w,v+2.6,o)}
+   box(x,y,w,v,c);box(x,y,w,1.4,tone(c,1));box(x,y+v-min(2,v/3),w,min(2,v/3),tone(c,-1));box(x+w-1.4,y,1.4,v,tone(c,-2));
+ }
+ function l(c,width,...pts){
+   valid(c,width,...pts);if(pts.length%2)throw Error('Unpaired vertex');
+   let w=max(.54,width*s/2);
+   for(let n=2;n<pts.length;n+=2){
+     const x=pts[n-2]*s-.5,y=pts[n-1]*s-.5,dx=pts[n]*s-.5-x,dy=pts[n+1]*s-.5-y;
+     const steps=max(1,Math.ceil(max(abs(dx),abs(dy))));
+     if(w<=.8){for(let k=0;k<=steps;k++){
+       const m=round(x+dx*k/steps),v=round(y+dy*k/steps);
+       if(m>=0&&v>=0&&m<size&&v<size)buf[v*size+m]=c
+     }}else{
+       const len=dx*dx+dy*dy;
+       for(let v=max(0,Math.ceil(y+min(0,dy)-w));v<=min(size-1,y+max(0,dy)+w);v++)
+       for(let m=max(0,Math.ceil(x+min(0,dx)-w));m<=min(size-1,x+max(0,dx)+w);m++){
+         const u=len?min(1,max(0,((m-x)*dx+(v-y)*dy)/len)):0;
+         if((m-x-dx*u)**2+(v-y-dy*u)**2<=w*w)buf[v*size+m]=c;
+       }
+     }
+   }
+ }
+ function t(c,w,...pts){
+    l(K,w+2.4,...pts);l(tone(c,-1),w,...pts);l(c,max(1,w*.74),...pts.map((n,k)=>n-w*(k%2?.11:.055)));
+    if(w>=4)l(tone(c,1),max(1,w*.2),...pts.map((n,k)=>n-w*(k%2?.23:.16)))
+ }
+ function poly(c,pts,shade){
+   valid(c,...pts);if(pts.length%2)throw Error('Unpaired polygon');
+   let a=pts.map(x=>x*s-.5),top=min(...a.filter((_,k)=>k%2)),bottom=max(...a.filter((_,k)=>k%2));
+   for(let y=max(0,Math.ceil(top));y<=min(size-1,bottom);y++){
+     let cuts=[];
+     for(let m=0,n=a.length-2;m<a.length;n=m,m+=2){
+       if((a[m+1]>y)!=(a[n+1]>y))cuts.push(a[m]+(y-a[m+1])*(a[n]-a[m])/(a[n+1]-a[m+1]))
+     }
+     cuts.sort((x,y)=>x-y);
+     for(let m=1;m<cuts.length;m+=2){
+       let x0=cuts[m-1],x1=cuts[m],dy=(y-top)/(bottom-top||1);
+       for(let x=max(0,Math.ceil(x0));x<=min(size-1,x1);x++){
+         let dx=(x-x0)/(x1-x0||1),lv=dy*.72+dx*.48;
+         buf[y*size+x]=shade?tone(c,lv>.98||x1-x<2*s?-2:lv>.73||x1-x<4*s?-1:lv<.32?1:0):c
+       }
+     }
+   }
+   if(shade)l(K,1.65,...pts,pts[0],pts[1])
+ }
+ const f=(c,...a)=>poly(c,a,false),p=(c,...a)=>poly(c,a,true);
+ function smooth(pts,closed){
+   const n=pts.length/2,path=[],get=(k,b)=>pts[2*(closed?(k+n)%n:max(0,min(n-1,k)))+b];
+   for(let k=0;k<(closed?n:n-1);k++)for(let v=0;v<6;v++)for(let b=0;b<2;b++){
+     let u=v/6,A=get(k-1,b),B=get(k,b),C=get(k+1,b),D=get(k+2,b);
+     path.push(B+.5*u*(C-A+u*(2*A-5*B+4*C-D+u*(3*(B-C)+D-A))))
+   }
+   return closed?path:path.concat(pts.slice(-2))
+ }
+ const u=(c,...a)=>poly(c,smooth(a,true),true),q=(c,w,...a)=>l(c,w,...smooth(a,false)),z=(c,w,...a)=>t(c,w,...smooth(a,false));
+ function ring(x,y,rx,ry,c,w=3,start=0,end=TAU){
+    let pts=[];for(let k=0;k<=36;k++){let v=start+(end-start)*k/36;pts.push(x+rx*cos(v),y+ry*sin(v))}t(c,w,...pts)
+ }
+ const gl=(x,y,w=3,c=W+2)=>l(c,1.65,x,y,x+w,y-1);
+ function star(x,y,v,c=Y+1){l(c,1.5,x-v,y,x+v,y);l(c,1.5,x,y-v,x,y+v);d(x,y,v*.45,v*.45,c)}
+ function drop(x,y,w,c=C){
+   u(c,x,y-w*1.55,x+w*.91,y,x+w*.77,y+w*.75,x,y+w*1.09,x-w*.77,y+w*.75,x-w*.91,y);gl(x-w*.61,y,w*.4)
+ }
+ const spin=(x,y,v,len)=>[x+len*cos(v),y+len*sin(v)];
+ function wave(x,y,w,ht,c,stroke=1.7){
+   const pts=[0,0,.09,0,.14,-.16,.18,-.18,.23,0,.32,0,.36,.13,.407,-1,.46,.44,.51,0,.62,0,.69,-.2,.75,-.31,.81,-.24,.89,0,1,0];
+   const path=pts.map((v,k)=>k%2?y+v*ht:x+v*w);l(c,stroke,...path);
+   let k=2;while(pts[k]<a&&k<pts.length-2)k+=2;
+   const v=(a-pts[k-2])/(pts[k]-pts[k-2]);if(a>.02&&a<.96){let s=min(1,8*a,8*(1-a));d(x+a*w,path[k-1]+v*(path[k+1]-path[k-1]),1.7*s,1.7*s,W+2)}
+ }
+ function figure(mode){
+   const scr=mode===1,nurse=mode===2,col=scr?G:nurse?B:W;
+   b(20,48,9,10,D);b(35,48,9,10,D);b(18,57,12,3,M);b(34,57,12,3,M);
+   u(col,21,31,13,37,10,47,15,50,20,43,20,54,44,54,44,43,49,50,54,47,51,37,43,31);
+   e(13,50,3.1,3,H);e(51,50,3.1,3,H);p(scr?C-2:B-1,25,32,39,32,32,42);
+   if(!scr){p(W,22,32,26,32,32,46,22,40,25,38);p(W,42,32,38,32,32,46,42,40,39,38);
+     q(D,2,22,31,18,37,21,44,25,44,27,39,25,35);q(D,2,41,32,44,37,42,44);e(42,45,2.7,2.7,S);d(42,45,1.4,1.4,D);box(31,47,2,2,D);box(31,51,2,2,D)}
+   const y=19+round(i*.65);
+   e(32,y,17,15,scr?G:M);e(15,y+3,2.6,3.4,H);e(49,y+3,2.6,3.4,H);
+   u(H,17,y-3,32,y-7,47,y-3,46,y+9,39,y+14,25,y+14,18,y+9);
+   if(scr){u(G,14,y-3,16,y-11,23,y-15,40,y-15,48,y-11,50,y-3,32,y-5);l(G+2,2,20,y-10,25,y-13,34,y-13)}
+   else{f(M,16,y-8,26,y-13,41,y-10,47,y-4,47,y+1,37,y-6,39,y-2,29,y-6,20,y-1,21,y-4,16,y+1);gl(21,y-9,6,M+2)}
+   if(nurse){p(W,18,6,46,6,41,15,23,15);box(31,7,2,7,B);box(28,9,8,2,B)}
+   for(let x of [25,39]){box(x-2,y+1,4,a>.83&&a<.93?1:5,K);if(a<.83||a>.93)box(x-1,y+1,1,1,W+2);box(x-3,y+7,6,2,P+1)}
+   if(scr){p(C+1,19,y+6,32,y+4,45,y+6,43,y+12,36,y+15,28,y+15,21,y+12);box(25,y+8,14,1,C-1);box(26,y+11,12,1,C-1)}
+   else l(M,1.4,29,y+9,31,y+10,34,y+10,36,y+9);
+ }
+ draw({K,W,R,P,B,C,G,Y,O,V,S,H,D,M,A,a,r,i,j,h,sin,cos,PI,TAU,abs,max,min,round,sqrt,atan2,hypot,d,e,box,b,l,t,f,p,u,q,z,ring,gl,star,drop,spin,wave,figure});
+ return {buf,size}
+}
+function render(draw,style,frame){
+ const {buf,size:n}=raster(draw,style,frame);
+ // Each material has five steps, darkest first.
+ const ramps=[
+ '7185a8 aac3dc d8e8f5 f3fbff ffffff','921e48 be2a46 f14a57 ff7871 ffd1b2','a73e69 d45c80 f78da0 ffb3b8 ffded2',
+ '29469d 3665c8 538cec 75bcff c5ecff','14698e 269ebc 42cddb 87f0ea d3ffff','11645a 138979 26b795 6de2ac c3ffce',
+ 'bb682c e69730 ffcd51 ffe887 fff6be','ad402b dc5d2f f78a46 ffb966 ffe2a7','543a95 8255bf ac81e5 d3affc f0ddff',
+ '405678 677f9e 90adc7 bdd7e5 f3ffff','aa5740 d58255 ffba80 ffd49c fff3ce','13223f 253755 354f71 507099 789ec1',
+ '412239 6a3440 90504a b67358 e7a379','576f2a 75a339 a6cd51 d3ec80 f2ffb2'];
+ let data=new Uint8ClampedArray(n*n*4);
+ let colors={1:[37,30,57]};
+ for(let m=0;m<ramps.length;m++){
+   const ramp=ramps[m].split(' ').map(x=>x.match(/../g).map(v=>parseInt(v,16)));
+   for(let k=0;k<8;k++)colors[8*m+8+k]=ramp[max0(k-2,4)];
+ }
+ function max0(v,m){return Math.max(0,Math.min(m,v))}
+ const ink=[[37,30,57],[34,27,57],[19,25,45],[92,71,105],[12,37,78]][style];
+ const bayer=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+ for(let k=0;k<buf.length;k++){
+   const id=buf[k];if(!id)continue;
+   let x=k%n,y=k/n|0,v=id%8-4,m=id>>3;
+   let rgb=colors[id];if(!rgb)throw Error('Invalid swatch '+id);
+   const edge=id===1;
+   if(style===1)rgb=edge?ink:colors[8*m+(v<-1?2:v<0?3:v===0?4:6)];
+   if(style===2){
+     const lum=(rgb[0]*.26+rgb[1]*.59+rgb[2]*.15)/255;
+     let th=(lum-.22)*1.42;
+     if(edge||v<=-2)th=0;else if(v>=1)th=1;else th=Math.max(.2,Math.min(.86,th));
+     rgb=bayer[x%4+4*(y%4)]<16*th?[255,255,255]:ink
+   }
+   if(style===3){
+     if(edge)rgb=ink;
+     else{const mix=v<0?.28:.35;
+       rgb=rgb.map((c,k)=>c*(1-mix)+[255,235,226][k]*mix);
+       if(v<0&&(x+2*y)%5===0)rgb=rgb.map(v=>v+16)
+     }
+   }
+   if(style===4){
+     const rim=[buf[k-1],buf[k+1],buf[k-n],buf[k+n]].some(z=>z===1||!z);
+     rgb=edge?ink:rim||v>0?[154,248,255]:v<=-2?[19,57,112]:v===-1?[27,84,146]:
+       (x+y)%6===0?[126,221,255]:m===1||m===10?[79,173,217]:[37,119,181]
+   }
+   data[k*4]=rgb[0];data[k*4+1]=rgb[1];data[k*4+2]=rgb[2];data[k*4+3]=255
+ }
+ return {data,size:n}
+}
+function paint(canvas,draw,style,frame){
+ const {size,data}=render(draw,style,frame);
+ if(canvas.width!==size||canvas.height!==size)canvas.width=canvas.height=size;
+ canvas.getContext('2d').putImageData(new ImageData(data,size,size),0,0)
+}
+const atlas=[];
+// Append add(group, slug, Japanese name, English name, aliases, fps, draw).
+// Groups are zero-based. For a new draw function, destructure the needed helpers.
+// a: loop phase 0..1, h: smooth 0..1..0, i/j: sine/cosine; 24 frames per cycle.
+// e: ellipse, b: box, p: polygon, u: smooth polygon, t/z: straight/curved tube.
+// Color letters select a material. Offsets -2 .. +2 select shade.
+function add(group,id,ja,en,tags,fps,draw){
+ atlas.push({group,id,ja,en,tags,fps,draw,num:atlas.length+1})
+}
+
+add(0,"heart","心臓","Heart","しんぞう 心拍 拍動 心房 心室 cardiac beating 循環器",24, ({R,P,B,Y,M,a,abs,max,e,l,t,u,q,z,gl})=>{
+ const at=2.3*max(0,1-abs(a-.16)*9),v=3.4*max(0,1-abs(a-.45)*4);
+t(B,7,17,11,17,41);t(B,5,16,46,16,51);
+for(let [x,y] of [[26,8],[33,6],[40,9]])t(R,3.8,x,y,x+1,16);
+z(R,8,26,27,25,17,31,13,39,15,43,23,43,31);
+t(R,4,41,25,53,21);t(R,4,42,30,54,27);
+e(43,27,7-at*.4,7-at*.5,P-1);e(17,30,8-at,9-at,R);
+u(R,13+v,35,22,29,34,26,47-v*.3,30,51-v*.45,41,48-v,55-v,42,57-v,27,51-v,17+v,44);
+u(P-1,15+v,35,25,30,34,34,39,45-v,43,54-v,32,51-v,21+v,46,15+v,41);
+z(B,6,28,31,33,24,39,21,49,16);l(B+2,1.4,32,25,38,21,43,19);
+u(R,11+at,23,16,20+at,22,23,24,29,18,28+at,12+at,32);
+q(M,2,26,31,34,34,38,43-v,45-v*.4,53-v);q(Y,1.4,26,31,33,34,37,43-v,44-v*.4,53-v);
+q(R-2,1.6,37,42-v,31,42-v,27,39-v);q(R-2,1.6,35,37,42,36,46-v,31);gl(18+v,36,5);gl(15+at,24,3);gl(31,13,5)
+});
+add(0,"lungs","肺","Lungs","はい 呼吸 肺葉 気管支 bronchi respiration respiratory",6, ({W,R,P,S,h,l,t,u,q,gl})=>{
+ let v=3*h,m=2*h;
+u(P,27,17,22,13,16-m,16,9-m,27,6-m,41,8-m,50+v,19,49+v,27,45+v,28,31);
+u(P,37,17,42,13,48+m,17,55+m,27,58+m,42,56+m,51+v,42,49+v,37,46+v,43,40,37,31);
+q(P-2,1.7,9-m,30,18,32,26,31);q(P-2,1.7,24,26,21,36,14-m,46+v,9-m,49+v);q(P-2,1.7,40,26,44,36,54+m,48+v);
+t(S,6,32,7,32,23);for(let y=8;y<22;y+=4)l(W,1.3,29,y,35,y);
+for(let o of [-1,1]){
+ t(W,3.8,32,23,32+o*10,31);q(W,2.5,32+o*9,30,32+o*15,34,32+o*19,40+v);l(W,2,32+o*12,32,32+o*14,25,32+o*17,23);l(W,1.6,32+o*15,35,32+o*14,42+v);
+ gl(32+o*16-2,20,3)
+}
+q(R-2,2.4,7,57+v,16,54+v,24,53+v,32,56+v,42,54+v,50,55+v,57,58+v)
+});
+add(0,"brain","脳","Brain","のう 脳回 大脳 小脳 brainstem cerebrum nervous",12, ({P,Y,H,M,i,j,h,e,u,q,gl,star})=>{
+ u(H,34,37,48,37,45,44,47,54,42,55,37,48,30,46);
+e(45,41,10,8,P-1);for(let y=38;y<48;y+=3)q(M,1,39,y,46,y+1,53,y-1);
+u(P,5,28,9,20,16,14,27,10,40,11,49,16,57,25,59,34,55,40,44,39,37,42,27,46,20,42,11,41,5,36);
+for(let pts of [[7,27,13,27,18,22,24,22,26,16],[16,15,18,20,17,23],[8,36,15,33,18,29,24,30,31,26,31,20,36,16,35,11],[20,42,22,37,29,35,33,32,36,27,42,27,47,22,46,16],[28,44,31,39,42,35,46,31,54,32,58,29],[43,26,39,22,40,19],[49,38,51,35,57,35],[37,37,36,32],[26,30,26,27],[12,27,11,31]]){q(P-2,2,...pts);q(P+1,1,...pts.map((x,k)=>k%2?x-1.4:x))}
+gl(20,16,5);gl(9,24,3);star(29+10*i,24-4*j,1.5+h,Y+1)
+});
+add(0,"liver","肝臓","Liver","かんぞう 胆嚢 肝葉 hepatobiliary gallbladder",12, ({R,P,B,G,H,M,i,l,t,u,q,z,gl})=>{
+ let v=1.4*i;
+t(B,6,32,12,32,36);z(G,2.8,29,40,36,40,39,51);u(G,27,35,32,34,32,43+v,27,49+v,22,47+v,22,42);
+u(M,6,24+v,13,16+v,27,13+v,39,16+v,56,17+v,59,21+v,54,30+v,42,37+v,31,36+v,16,45+v,7,47+v,5,37+v);
+q(M-2,2,35,16+v,34,24+v,36,31+v,33,36+v);q(H,1,34,16+v,33,25+v,35,32+v,32,36+v);
+q(M+2,3,9,29+v,14,22+v,24,19+v);gl(13,22+v,5,P+2);l(R-1,2,36,36+v,40,41,43,40)
+});
+add(0,"kidney","腎臓","Kidneys","じんぞう 尿管 腎門 renal ureter",12, ({R,B,Y,i,t,u,q,z,gl})=>{
+ t(B,4,29,11,29,39);t(R,4,35,10,35,40);
+for(let o of [-1,1]){
+ let x=32+o*16,y=26-o*2+i;
+ z(Y+1,2.5,x-o*3,y+2,x-o*7,y+9,x-o*8,49,x-o*6,55);
+ t(B,3,29,y+1,x-o*2,y+3);t(R,3,35,y-3,x-o*2,y-2);
+ u(R-1,x+o*10,y-5,x+o*5,y-13,x-o*3,y-15,x-o*8,y-10,x-o*8,y-4,x-o*3,y,x-o*7,y+7,x-o*5,y+13,x+o*2,y+14,x+o*9,y+8);
+ q(R+1,2,x-o*5,y-8,x-o*2,y-11,x+o*4,y-10,x+o*7,y-5);gl(x-3,y-10,3);
+}
+});
+add(0,"stomach","胃","Stomach","い 胃体部 胃底部 幽門 食道 gastric esophagus digestion",12, ({R,P,H,M,i,l,u,q,z,gl})=>{
+ let v=i*1.6;
+z(H,6,23,8,23,17,31,25);z(H,6,34,43,22,39,15,43,16,53,22,55);
+u(P,27,23,36,15,46,14,54,21,55,32+v,49,44+v,38,50+v,26,46,22,40,30,38,32,33,29,29);
+q(P-2,2,23,39,30,44+v,40,45+v,48,38+v,50,28+v);q(R,1.6,34,37,40,39+v,45,33+v,45,27);q(P+2,3,33,23,39,19,46,19);gl(35,22,4);l(M,1.5,21,36,18,42)
+});
+add(0,"colon","大腸","Large intestine","だいちょう 結腸 虫垂 盲腸 colon appendix",12, ({P,M,r,cos,e,l,q,z,gl})=>{
+ q(M,4,11,43,9,49,13,55);z(P,7,21,39,15,43,12,40,12,16,20,14,34,19,50,13,52,21,51,40,46,46,32,47,32,56);
+let pts=[[13,43],[12,36],[12,29],[12,22],[13,16],[19,14],[26,16],[33,18],[40,16],[47,13],[52,17],[52,24],[52,31],[51,38],[48,44],[42,46],[35,47],[32,53]];
+pts.forEach(([x,y],n)=>{let v=cos(r-n*.53);e(x,y,4.3+.5*v,4.4+.55*v,P,P-2);gl(x-2,y-2,2,P+2)});l(P-2,1.5,31,55,31,59)
+});
+add(0,"small-bowel","小腸","Small intestine","しょうちょう 空腸 回腸 ileum jejunum bowel",12, ({P,H,i,q,z,gl})=>{
+ let v=i*1.1;
+z(H,8,16,10,11,17,17,22,42,15+v,50,19,45,25,17,31-v,12,36,18,41,45,34+v,52,40,47,46,26,52,18,49,13,53);
+q(P-1,1.6,19,25,30,22+v,40,20);q(P-1,1.5,22,43,35,39,45,37+v);gl(14,34,5);gl(23,19,5)
+});
+add(0,"pancreas","膵臓","Pancreas","すいぞう 膵管 十二指腸 duodenum",12, ({W,P,C,Y,O,a,r,sin,d,e,u,q,z,PI})=>{
+ z(P,7,12,15,9,25,9,41,15,48,24,47,32,41,46,44,52,50);
+u(Y,16,27,24,22,34,25,48,19,56,18,58,25,50,30,34,35,29,34,24,42,17,41,14,35);
+for(let [x,y] of [[19,29],[23,26],[25,32],[20,36],[31,29],[36,30],[41,26],[46,25],[51,23],[54,23]])e(x,y,3.3,3+sin(x+r)*.6,O+1,Y-1);
+q(W,2,55,24,42,29,30,30,22,32,13,36);if(a>.04&&a<.96)d(53-38*a,24+12*a,1.4*sin(PI*a),1.4*sin(PI*a),C)
+});
+add(0,"gallbladder","胆嚢","Gallbladder","たんのう 胆管 胆のう bile duct",12, ({G,Y,A,a,h,d,t,u,q,z,gl})=>{
+ z(G,4,32,11,39,18,39,32,42,43,42,55);t(G,4,39,19,47,10);z(G,3,39,32,32,30,32,25,26,23);
+u(A,26,20,31,24,27,32,25+2*h,45,20,50,13,49,10,43,12,34,17,26);
+q(A+2,2.5,15,41,17,33,22,27);d(40+1.6*h,34+a*18,1.3,2.1,Y+1);gl(16,34,2)
+});
+add(0,"spleen","脾臓","Spleen","ひぞう 脾門 splenic",12, ({R,P,B,V,M,a,i,sin,PI,d,t,u,q,z})=>{
+ t(B,4,13,40,31,34,38,26);z(R,3,10,33,17,30,23,32,31,29,34,22);
+u(V-1,21,21,28,14,37,9,46,11,52,18,53,31+i,49,45+i,41,53+i,32,53,27,48,28,42,36,35,30,27,25,29);
+q(V+1,2.5,25,22,34,16,42,15,47,19);q(M,2,34,26,40,30,36,37);if(a>.04&&a<.96)d(12+16*a,32-sin(PI*a)*2,1.4*sin(PI*a),1.4*sin(PI*a),P+2)
+});
+add(0,"bladder","膀胱","Urinary bladder","ぼうこう 尿道 尿路 urinary tract urethra",12, ({P,Y,H,h,l,t,u,z,gl})=>{
+ for(let o of [-1,1])z(Y+1,3,32+o*18,8,32+o*19,20,32+o*11,35);
+t(H,6,32,43,32,56);let v=3*h;
+u(P,14-v,29,18-v,21-v,32,18-v,46+v,21-v,50+v,29,46,39,37,46,35,50,29,50,27,46,18,39);
+u(Y+1,18-v,30,32,31-v,46+v,30,43,38,35,43,29,43,21,38);gl(22-v,25-v,5);l(P-2,1.5,28,49,36,49)
+});
+add(0,"uterus","子宮","Uterus","しきゅう 卵巣 卵管 uterus ovary fallopian tube",12, ({R,P,H,i,h,e,l,p,u,z,gl})=>{
+ for(let o of [-1,1]){let x=32+o*21;e(x,32,5,6,H);z(P,3,32+o*8,21,x-o*4,16+i,x+o*3,18,x+o*3,23);for(let k of [-3,0,3])l(R-1,1.7,x+o*3,22,x+k,26+i)}
+u(P,18,22,24,16,40,16,46,22,42,34,37,43,38,52,26,52,27,43,22,34);
+p(R-1,22,23,32,25+h,42,23,35,33,33,45,31,45,29,33);l(H,2,32,39,32,51);gl(24,20,6)
+});
+add(0,"thyroid","甲状腺","Thyroid gland","こうじょうせん 気管 endocrine trachea",12, ({W,R,P,S,i,d,b,p,u,q,z})=>{
+ b(25,12,14,42,S);for(let y=16;y<54;y+=5)b(24,y,16,3,W,S-2);
+p(S,21,10,31,14,43,10,40,22,32,26,24,22);
+z(R,6,19,35,31,36+i,45,35);
+for(let o of [-1,1]){let x=32+o*13;u(P-1,x,16,x+o*6,21,x+o*6,39,x,47+i,x-o*6,43,x-o*5,29);q(P+1,2,x-3,30,x-2,23,x,21);d(x+2,37+i,2,2,R)}
+});
+add(0,"eye","眼球","Eye","め 眼 瞳孔 虹彩 視覚 pupil iris",12, ({W,B,C,H,D,M,i,h,PI,d,e,l,u,q,spin})=>{
+ u(W,5,32,16,20,32,15,48,20,59,32,47,44,32,49,17,44);
+let x=32+3*i;e(x,32,14,15,C);for(let k=0;k<16;k++){let v=k*PI/8;l(B-1,1,...spin(x,32,v,10),...spin(x,32,v,13))}
+e(x,32,7+1.4*h,8+1.4*h,D);d(x-4,26,3.7,3.7,W+2);d(x+5,36,1.5,1.5,W+2);
+q(M,2.2,5,32,16,20,32,15,48,20,59,32);q(H-1,1.8,11,20,23,13,35,11,50,16)
+});
+add(0,"tooth","臼歯","Molar tooth","歯 し 歯科 enamel dental teeth",12, ({W,C,Y,S,h,u,q,gl,star})=>{
+ u(W,10,21,14,12,23,10,32,13,43,10,51,14,54,23,49,34,45,50,40,55,36,51,32,40,28,43,23,55,17,52,14,35);
+q(S,2,21,16,30,20,39,16);q(S+1,2,46,22,43,30,41,43);gl(16,21,5);star(49,13,2+h*3,C);star(12,38,3-h*2,Y)
+});
+add(0,"femur","大腿骨","Femur","だいたいこつ 骨格 骨 bone skeleton",12, ({W,S,h,e,u,q,gl})=>{
+ u(W,24,11,29,9,34,13,42,10,44,17,35,21,33,34,34,44,39,50,38,55,33,57,28,54,23,57,18,54,18,49,23,43,25,24,21,18);
+e(44,12,7,7,W);q(S,2,29,23,28,37,26,44);q(S,1.5,21,49,25,48,28,52,32,48,36,50);gl(40,10,4);gl(25,26+10*h,3,W+2)
+});
+add(0,"knee","膝関節","Knee joint","ひざ 膝蓋骨 大腿骨 脛骨 patella joint",12, ({W,B,C,S,h,e,t,u,q,gl})=>{
+ let x=28-12*h;
+u(W,23,6,34,6,35,17,41,23,39,30,33,33,21,32,15,27,18,20,23,16);
+u(W,16,37,38,36,39,41,x+5,49,x+5,57,x-5,57,x-5,48,16,43);
+q(C,3.6,16,32,25,35,39,33);q(B,2,17,36,28,37,38,35);
+t(S,2.7,39,15,46,26+4*h,36,44);e(46,26+4*h,4.7,7,W);gl(22,22,4)
+});
+add(0,"artery","動脈","Artery","どうみゃく 血管 血流 血管壁 artery vessel blood flow",12, ({R,P,M,a,h,d,e,t,q})=>{
+ let w=1.5*h;
+t(R,27+w,19,35,44,27);e(44,27,12,14+w*.5,R);e(44,27,9,11+w*.5,P);e(44,27,6,8+w*.5,M);
+q(P+1,2,12,28,23,23,32,20);for(let v of [a,(a+.5)%1]){let x=41+v*15,y=29-v*6;e(x,y,3,2,R,R-2);d(x,y,1.7,.9,R-2)}
+});
+add(0,"aorta","大動脈弓","Aortic arch","だいどうみゃく 上行大動脈 弓部大動脈 aorta",12, ({R,P,h,l,t,q,z,gl})=>{
+ for(let [x,y] of [[20,11],[30,7],[39,8]])t(R,5,x+1,23,x,y);
+t(R,3,20,14,13,10);let v=h*1.4;
+z(R,11+v,17,46,16,32,21,23,31,19,42,22,47,31,47,54);
+q(P+1,2.2,13,36,15,28,21,22,28,19);
+for(let k=0;k<3;k++)l(R-2,2,47,36+6*k,56,34+6*k);gl(29,17,5)
+});
+add(1,"erythrocyte","赤血球","Red blood cell","せっけっきゅう RBC erythrocyte 血液",12, ({R,P,i,j,d,e,gl})=>{
+ for(let [x,y,w,v] of [[46+3*i,14,10,6],[15-3*i,50,9,5],[31+2*i,32+j,19,12]]){e(x,y,w,v,R);d(x,y-1,w*.59,v*.55,R-2);d(x,y,w*.45,v*.34,R+1);gl(x-w*.64,y-v*.5,w*.32,P+2)}
+});
+add(1,"neutrophil","好中球","Neutrophil","こうちゅうきゅう 多形核 白血球 WBC leukocyte",12, ({P,V,i,j,d,e,q,gl,spin})=>{
+ e(32,32,23+i,22-i,P+2);for(let k=1;k<=38;k++)d(...spin(32,32,k*2.4,6+k%14),.8,.8,V);
+q(V-2,4,19,30,27,37,35,24,43,34,37,44);for(let [x,y] of [[19,29],[31,23],[44,32],[36,43]])e(x+i,y+j,5.3,6,V-1,V-2);gl(16,20,4)
+});
+add(1,"lymphocyte","リンパ球","Lymphocyte","りんぱきゅう 白血球 lymph immunity",12, ({C,V,i,j,d,e,gl,spin})=>{
+ e(32,32,23,23,C+1);e(30+i,31+j,18,19,V-1,V-2);for(let k=0;k<14;k++)d(...spin(30+i,31+j,k*2.4,6+k%10),2,1.4,k%2?V:V-2);gl(17,18,5);gl(23,16,3)
+});
+add(1,"eosinophil","好酸球","Eosinophil","こうさんきゅう 顆粒球 白血球 leukocyte",12, ({R,O,V,H,i,sqrt,d,e,l,gl,spin})=>{
+ e(32,32,23,22,H+1);for(let k=1;k<55;k++)d(...spin(32,32,k*2.4,sqrt(k)*2.8),1.4,1.6,k%2?R:O);l(V-2,5,23,31,40,33);e(24+i,30,7,11,V-1);e(40+i,34,7,11,V-1);gl(18,17,4)
+});
+add(1,"platelet","血小板","Platelet","けっしょうばん 血栓 thrombocyte clot",12, ({V,r,h,sin,PI,d,u,gl,spin})=>{
+ for(let [x,y,o] of [[17+h*5,21,0],[47-h*6,21,1],[31,47-5*h,2]]){let pts=[];for(let k=0;k<16;k++)pts.push(...spin(x,y,k*PI/8+o,k%2?6:9+2*sin(k*7+r)));u(V,...pts);for(let k=0;k<5;k++)d(...spin(x,y,k*1.25,3),1.4,1.4,V-2);gl(x-4,y-4,3)}
+});
+add(1,"neuron","神経細胞","Neuron","ニューロン しんけいさいぼう 軸索 neural nerve",12, ({C,Y,O,V,M,a,e,l,t,p,u,q,star,spin,sin,PI})=>{
+ for(let k of [1,2,3,4,5,6]){let v=k*.81,pt=spin(21,25,v,13);t(O,1.8,21,25,...pt,...spin(21,25,v+.16,17.4));l(M,1.8,...pt,...spin(21,25,v-.32,18))}
+q(M,4,22,25,35,24,39,39,50,46,54,55);q(Y,2,22,25,35,24,39,39,50,46,54,55);l(M,2,50,46,57,46,59,41);l(M,2,52,51,48,58);
+u(O,11,21,16,17,20,13,24,18,32,21,33,26,26,29,23,35,17,32,11,33,13,26);e(21,24,5,5,V);
+for(let p of [[36,28,38,34],[40,39,45,43],[49,46,52,50]])t(C,4,...p);
+if(a>.04&&a<.96)star(31+24*a,23+31*a,2.6*sin(PI*a),Y+2)
+});
+add(1,"muscle","骨格筋","Skeletal muscle","こっかくきん 横紋筋 筋線維 striated muscle fiber",12, ({R,P,V,h,e,l,t})=>{
+ for(let k=0;k<3;k++){let y=17+k*15,x=10+3*h;t(k===1?R:P-1,12,x,y,64-x,y-3);for(let m=0;m<9;m++){let xx=x+2+(60-2*x)*m/8;l(m%2?R-2:P+1,1.8,xx,y-5-m*.36,xx+1,y+5-m*.36)}e(k%2?40:20,y-5,4,1.6,V-1,V-2)}
+});
+add(1,"epithelium","線毛上皮","Ciliated epithelium","せんもうじょうひ 繊毛 気道 cilia epithelial",12, ({P,C,V,H,M,a,r,sin,d,e,b,q})=>{
+ b(7,48,50,5,P-1);for(let k=0;k<5;k++){let x=8+k*10;b(x,21,9,26,H+1,M);e(x+4.5,37+k%2*3,3.1,5,V,V-2);for(let m=0;m<4;m++){let X=x+m*2.5,v=sin(r-k*.8);q(M,1.3,X,20,X+v*2,15,X+3*v+1,11)}}d(12+38*a,8,3,2.2,C)
+});
+add(1,"mitosis","有糸分裂","Mitosis","ゆうしぶんれつ 分裂期 染色体 紡錘体 metaphase anaphase",12, ({B,C,O,V,h,e,l,star})=>{
+ e(32,32,26,19,C+1);for(let o of [-1,1]){let x=32+o*(2+10*h);for(let k of [-11,0,11]){l(B,1,32+o*20,32,x,32+k);l(V-2,3,x-o*2,28+k,x,32+k,x-o*2,36+k)}star(32+o*20,32,3.4,O)}
+});
+add(1,"embryo","卵割期胚","Cleavage-stage embryo","らんかつ 受精卵 発生 卵割球 blastomere embryology",12, ({W,P,V,H,M,h,d,e,gl})=>{
+ e(32,32,24,24,H+2,M);d(32,32,21,21,W+1);for(let m of [-1,1])for(let n of [-1,1]){let x=32+m*(9+1*h),y=32+n*(9+1*h);e(x,y,9.4,9.4,P+1,P-2);e(x,y,4,4,V,V-2);gl(x-6,y-5,3)}gl(16,16,5)
+});
+add(1,"dna","DNA 二重らせん","DNA double helix","デオキシリボ核酸 遺伝子 ゲノム genetics",12, ({P,C,G,Y,O,V,S,r,sin,cos,l,t})=>{
+ let X=(y,o)=>32+o*13*sin(y*.125+r);
+for(let y=8;y<58;y+=4){l(S-1,3,X(y,1),y,X(y,-1),y);l(y%8?Y:G,1.5,X(y,1),y,32,y);l(y%8?O:V,1.5,X(y,-1),y,32,y)}
+for(let y=6;y<58;y+=2)for(let o of [-1,1]){let n=cos(.125*y+r)>0?o:-o;t(n===1?C:P,3.3,X(y,n),y,X(y+2,n),y+2)}
+});
+add(1,"mitochondrion","ミトコンドリア","Mitochondrion","クリステ 細胞小器官 ATP mitochondria",12, ({Y,O,M,h,u,q,gl,star})=>{
+ u(O,6,32,14,22,31,19,42,13,54,15,59,23,55,34,41,41,30,42,21,50,11,49,6,42);
+q(M,5,11,38,16,28,22,42,23,26,30,36,31,23,39,34,40,20,47,30,52,22);
+q(Y,2.5,11,38,16,28,22,42,23,26,30,36,31,23,39,34,40,20,47,30,52,22);gl(16,24,5);star(44,46,2+h*3,Y);star(20,13,3-h*2,O)
+});
+add(1,"nucleus","細胞核","Cell nucleus","さいぼうかく 核小体 クロマチン nucleolus chromatin",12, ({C,V,i,PI,e,q,gl,spin})=>{
+ e(32,32,23,23,V);e(32,32,19,19,V+1,V-2);for(let k=0;k<10;k++)e(...spin(32,32,k*PI/5,21),2,1.7,C,V-2);
+q(V-1,2,18,34,24,28,22,20,30,21,34,29,41,23,46,31,37,39,41,44,34,48,29,40,23,43);e(29+i,33,7,7,V-1);gl(26+i,30,3)
+});
+add(1,"golgi","ゴルジ体","Golgi apparatus","ゴルジ装置 小胞 たんぱく質 輸送 organelle vesicle",12, ({C,G,i,h,e,z})=>{
+ for(let k=0;k<4;k++){let x=12+k*2,y=16+k*8;z(k%2?C:G,5,x,y,26,y+4,40,y+3,57-x*.6,y-1)}e(49+4*h,46+5*h,4,4,C);e(12,44+5*i,3,3,G);e(35+i*4,10,3,3,C)
+});
+add(1,"adipose","脂肪組織","Adipose tissue","しぼう 脂肪細胞 fat adipocyte",12, ({Y,V,M,h,d,e,gl})=>{
+ for(let [x,y] of [[18,19],[42,17],[48,40],[24,46],[30,30]]){e(x,y,12,12,Y+1,M);d(x-1,y-1,9+h,9+h,Y+2);d(x+4,y+9,3.2,1.7,V-1);gl(x-6,y-5,4)}
+});
+add(1,"osteon","骨単位","Osteon","こつたんい ハバース管 緻密骨 lamella bone haversian",12, ({R,B,H,M,h,TAU,d,e,spin})=>{
+ for(let k=0;k<5;k++){let v=24-4*k;e(32,32,v,v,k%2?H:H+1,M);for(let m=0;m<8-k;m++)d(...spin(32,32,m*TAU/(8-k)+k,v-2.2),1.6,1,M)}
+e(32,32,6,6,H-1);e(30,31,2+h,2+h,R);e(35,34,1.7,2.4,B)
+});
+add(1,"alveoli","肺胞","Alveoli","はいほう 肺胞管 ガス交換 alveolus lung",12, ({R,P,B,H,h,d,e,t,q,gl})=>{
+ t(H,8,31,9,31,30);for(let [x,y] of [[19,26],[45,25],[15,41],[46,41],[27,47],[33,33],[38,48]]){e(x,y,7+h*2,7+h*2,P+1,R-2);d(x,y,4+h,4+h,P+2);gl(x-4,y-4,3)}
+q(B,2.5,16,12,8,22,13,32,7,43,18,52,27,54);q(R,2.5,27,54,37,57,44,52,54,46,51,32,55,22,45,12)
+});
+add(1,"glomerulus","腎糸球体","Glomerulus","じんしきゅうたい ボウマン嚢 腎小体 kidney renal nephron",12, ({W,R,P,Y,H,a,h,d,e,t,z})=>{
+ z(H,7,37,44,45,50,55,51);e(32,31,22,21,H+1);d(32,31,19,18,W);t(R,5,9,10,22,25);t(R,3,10,27,26,32);
+z(P-1,4+1*h,22,25,34,18,43,25,23,35,35,42,45,30,29,24,21,31,30,39,39,32,28,21,20,24);
+d(43+10*a,48+3*a,1.8,1.8,Y)
+});
+add(1,"sperm","精子","Sperm cell","せいし 鞭毛 生殖 spermatozoon flagellum",12, ({W,B,C,V,D,i,j,l,t,u,q,gl})=>{
+ let y=18+2*i;q(D,2.5,27,y+8,38,30+7*j,47+6*i,43,54-5*j,56);t(C,5,19,y+1,30,y+10);for(let k=0;k<3;k++)l(B-1,1,23+3*k,y+6+2*k,26+3*k,y+2+2*k);u(V+1,8,y-4,11,y-9,20,y-9,25,y,23,y+6,15,y+7,9,y+3);q(W,2.5,10,y,13,y-5,18,y-6);gl(11,y-4,4)
+});
+add(1,"oocyte","卵母細胞","Oocyte","らんぼさいぼう 卵子 透明帯 放線冠 ovum egg",12, ({P,O,V,H,M,r,i,sin,TAU,d,e,gl,spin})=>{
+ for(let k=0;k<18;k++)e(...spin(32,32,k*TAU/18,24+.6*sin(k+r)),3.4,3.4,P+1,P-2);e(32,32,21,21,H+2);e(32,32,17,17,H,M);for(let k=0;k<13;k++)d(...spin(32,32,k*.48,12+sin(k)),1.3,1.3,O-1);e(29+i,31,7,7,V+1);d(28+i,31,3,3,V-2);gl(22,22,5)
+});
+add(2,"bacillus","桿菌","Rod-shaped bacterium","かんきん 細菌 bacteria bacillus 鞭毛",12, ({G,Y,i,j,d,t,q,gl})=>{
+ for(let k of [0,1,2])q(G-2,1.8,39,32+k,51+i*4,32+k*3,51+3*j,46+k*2,57,47+5*i+k*3);
+let y=27+i*2;t(G,21,17,y-6,39,y+5);q(G-2,2,14,y,13,y-7,20,y-6,19,y,26,y-5,27,y+2,34,y,36,y+7,40,y+3);
+for(let k=0;k<6;k++)d(14+k*4,y+k*2-11,1,1,Y);gl(12,y-11,6)
+});
+add(2,"cocci","ブドウ球菌","Staphylococci","球菌 ぶどうきゅうきん クラスター bacteria cocci",12, ({Y,M,r,sin,e,gl})=>{
+ for(let [x,y] of [[22,16],[36,14],[48,24],[15,29],[39,36],[51,40],[24,42],[36,50],[29,27]]){e(x+sin(r+y),y,7,7,Y,M);gl(x-4+sin(r+y),y-3,3)}
+});
+add(2,"streptococci","連鎖球菌","Streptococci","れんさきゅうきん 細菌 連鎖 bacteria",12, ({V,r,sin,cos,PI,e,gl})=>{
+ for(let k=0;k<9;k++){let v=PI*(.35+k*.168);let x=31+21*cos(v),y=31+19*sin(v)+2*sin(k+r);e(x,y,5.3,5.3,V);gl(x-3,y-3,2)}
+});
+add(2,"spiral","らせん菌","Spiral bacterium","螺旋菌 細菌 spiral spirillum",12, ({C,D,r,i,sin,t,q})=>{
+ let pts=[];for(let k=0;k<39;k++){let x=11+k*1.1;pts.push(x,32+10*sin(k*.36+r))}t(C,6,...pts);
+for(let o of [-1,1])q(D,1.3,pts[0],pts[1],5,25+5*i+o*5,7,15+o*4)
+});
+add(2,"vibrio","ビブリオ属菌","Vibrio","コンマ状 湾曲 桿菌 細菌 bacteria",12, ({G,A,i,j,u,q,gl})=>{
+ q(G-2,2,17,33,11+i*3,44,23+i*4,53,32,50+j*6,44,56);
+u(G,14,32,17,19+i,27,11+i,41,10+i,50,17,48,25,41,28,29,26,23,35,19,39);q(A+1,3,20,28,26,19+i,35,16+i,42,18);gl(28,16+i,4)
+});
+add(2,"envelope","エンベロープウイルス","Enveloped virus","ういるす ウイルス粒子 virus spike",12, ({G,A,i,PI,e,t,gl,spin})=>{
+ for(let k=0;k<12;k++){let v=k*PI/6+i*.08;t(G,2.6,...spin(32,32,v,16),...spin(32,32,v,24));e(...spin(32,32,v,25),2.6,2.6,G)}
+e(32,32,18,18,G);for(let k=0;k<8;k++){let v=k*PI/4+i*.08;e(...spin(32,32,v,10),2.7,2.7,A,G-2)}e(32,32,4,4,G-1,G-2);gl(22,20,5)
+});
+add(2,"phage","バクテリオファージ","Bacteriophage","ファージ ウイルス 細菌 phage virus capsid",12, ({B,C,V,D,i,box,b,l,p,gl})=>{
+ let v=i*2;p(C,22,12+v,32,7+v,42,12+v,43,23+v,32,29+v,21,23+v);
+l(B-1,1.6,22,12+v,32,18+v,42,12+v);l(B-1,1.6,32,18+v,32,28+v);gl(26,13+v,4);
+b(28,29+v,8,14,V);for(let y=30;y<42;y+=3)box(28,y+v,8,1,V-2);b(24,42+v,16,4,B);
+for(let o of [-1,1])for(let k of [0,1])l(D,2.2,32+o*5,44+v,32+o*(10+k*7),40+v+k*5,32+o*(12+k*10),54+k*2+v)
+});
+add(2,"capsid","正二十面体カプシド","Icosahedral capsid","ウイルス タンパク質 virus icosahedron",12, ({W,V,i,PI,TAU,e,p,spin})=>{
+ let out=[],inn=[];
+for(let k=0;k<5;k++){let v=k*TAU/5-PI/2+i*.08;out.push(spin(32,32,v,25));inn.push(spin(32,32,v+PI/5,14))}
+p(V,...out.flat());for(let k=0;k<5;k++){let m=(k+1)%5;p(k%2?V:V+1,...out[k],...inn[k],...out[m]);p(V-1,...inn[k],...inn[m],...out[m])}
+p(V,...inn.flat());for(let pt of inn)e(...pt,2,2,W,V-2)
+});
+add(2,"yeast","出芽酵母","Budding yeast","真菌 酵母菌 budding yeast fungus",12, ({C,Y,V,H,M,h,e,gl})=>{
+ e(25,36,17,20,Y);e(25,36,13,16,H+2,M);e(22,40,7,8,C+1);e(30,29,4,4,V);e(42+h*4,21-4*h,7+4*h,8+4*h,Y);e(43+4*h,21-4*h,3+h,4+h,V+1);gl(16,27,4)
+});
+add(2,"hyphae","菌糸","Fungal hyphae","真菌 カビ 分枝 hypha septum mold",12, ({G,A,h,e,l,t,z})=>{
+ for(let [x,y,X,Z] of [[26,41,12,26],[33,28,49,20],[39,37,50,39],[23,50,11,43]]){t(A,4,x,y,X,Z);e(X,Z,3+h,3+h,G)}
+z(G,6,24,55,30,40,27,30,36,16,35,10);for(let y=18;y<52;y+=8)l(G-2,1.6,25+(y===18?6:0),y,31+(y===18?6:0),y+2);e(35,11,5,5,A)
+});
+add(2,"amoeba","アメーバ","Amoeba","アメーバ 原虫 仮足 protozoa pseudopod",12, ({C,G,V,r,i,sin,TAU,d,e,u,gl,spin})=>{
+ let pt=[];for(let k=0;k<18;k++)pt.push(...spin(32,32,k*TAU/18,19+5*sin(k*2.4+r)+2*sin(k*1.4-r)));u(C,...pt);e(28+i,35,7,7,V);e(39,23+i,4,4,G+1);d(42+i,40,2,3,C-2);d(19,27,2,2,C-2);gl(21,22,4)
+});
+add(2,"paramecium","ゾウリムシ","Paramecium","繊毛虫 原生生物 cilia protozoa",12, ({C,G,V,i,h,sin,cos,TAU,e,l,u,q,star})=>{
+ for(let k=0;k<30;k++){let v=k*TAU/30;l(G-2,1.5,32+16*cos(v),32+23*sin(v),32+21*cos(v+.09*i),32+28*sin(v+.09*i))}
+u(G,31,9,44,14,48,29,42,49,32,55,20,50,16,33,20,16);e(28,29,6,9,V);e(36,36,2,2,V-1);q(G-2,3,45,26,40,34,40,41);for(let y of [17,46])star(33,y,3+h,C+2)
+});
+add(2,"antibody","抗体","Antibody","こうたい 免疫グロブリン 抗原 immunoglobulin IgG",12, ({B,C,Y,M,h,l,t})=>{
+ for(let o of [-1,1]){let x=32+o*(15+3*h);t(B,5,32+o*3,53,32+o*3,34,x,13);t(C,4,32+o*12,29,x+o*6,16);t(Y,4,x+o*6,16,x+o*8,12);t(Y,5,x,13,x+o*2,9)}
+for(let y of [33,37,48])l(M,1.4,30,y,34,y)
+});
+add(2,"phagocytosis","マクロファージの貪食","Phagocytosis","マクロファージ 貪食細胞 macrophage phagocyte",12, ({B,C,G,V,h,a,d,t,u,gl,min,max,sin,PI})=>{
+ let v=h*10,w=1.7*v;
+ u(C,9,26,17,14,27+v,11,34+v,17+.56*v,28+w,21+.26*v,27+w,31-.26*v,34+1.25*v,37-.55*v,37+v,33-.37*v,42+v,39,35,50,22,54,10,48,6,37);
+ u(V,13,31,16,23,22,23,21,30,24,37,19,41,14,37);
+ for(let [x,y] of [[17,18],[27,44],[11,41],[23,47]])d(x,y,2,2,B);
+ const size=max(0,min(1,a*7,(.77-a)*4.6)),x=51-18*min(1,a*1.9);
+ if(a>.38&&a<.77)d(x,27,10*sin(PI*(a-.38)/.39),8*sin(PI*(a-.38)/.39),C+2);
+ if(size>.1){t(G,6*size,x-4*size,27-2*size,x+4*size,27+2*size);if(size>.75)gl(x-4*size,24,3)}
+});
+add(2,"plasma","形質細胞","Plasma cell","けいしつさいぼう 抗体産生 Bリンパ球 plasmacyte",12, ({W,B,G,V,h,TAU,d,e,l,gl,spin})=>{
+ e(25,35,18,21,B);e(21,42,10,10,V);for(let k=0;k<7;k++)l(V-2,2,...spin(21,42,k*TAU/7,4),...spin(21,42,k*TAU/7,9));d(30,27,6,5,W);for(let y of [16,36]){let x=47+7*h;l(G-2,3,x,y+5,x,y,x-5,y-5);l(G-2,3,x,y,x+5,y-5)}gl(14,25,4)
+});
+add(2,"mast","肥満細胞","Mast cell","マスト細胞 アレルギー ヒスタミン allergy histamine",12, ({P,V,h,sin,d,e,spin})=>{
+ e(29,34,21,21,P+1);e(26,36,10,10,V-1);for(let k=0;k<38;k++){let v=k*2.4;e(...spin(29,34,v,5+k%14),1.5,1.5,V,V-2)}
+for(let k=0;k<5;k++)d(42+h*11+sin(k)*3,20+k*4-10*h,2,2,V-2)
+});
+add(2,"dendritic","樹状細胞","Dendritic cell","じゅじょうさいぼう 抗原提示 APC antigen",12, ({G,V,i,TAU,e,l,t,gl,spin})=>{
+ for(let k=0;k<9;k++){let v=k*TAU/9+i*.07,x=spin(32,32,v,19);t(G,3,32,32,...x,...spin(32,32,v+.15,26));l(G-2,2,...x,...spin(32,32,v-.18,24))}
+e(32,32,14,14,G);e(31,33,7,7,V);e(37,30,4,4,V,V-2);gl(24,25,4)
+});
+add(2,"monocyte","単球","Monocyte","たんきゅう 白血球 WBC leukocyte",12, ({B,C,V,i,d,e,u,gl,spin})=>{
+ e(32,32,23,23,C+1);for(let k=0;k<24;k++)d(...spin(32,32,k*2.4,19),1,1,B);
+u(V-1,19,25,27,18,40,19,46,26,43,30,36,28+i,31,31+i,32,37,38,42+i,33,47,22,44,16,36);gl(22,25,5)
+});
+add(2,"basophil","好塩基球","Basophil","こうえんききゅう 顆粒球 白血球 leukocyte",12, ({B,V,i,sqrt,e,z,gl,spin})=>{
+ e(32,32,23,23,V+2);z(V,9,39,23,24,25,38,38,25,42);
+for(let k=0;k<36;k++){let pt=spin(32+i,32,k*2.4,sqrt(k)*3.2);e(...pt,2.1,2.2,k%3?V-1:B-1,V-2)}gl(15,19,5)
+});
+add(2,"immune-complex","抗原抗体複合体","Immune complex","こうげん 抗体 抗原抗体反応 antigen antibody binding",12, ({B,C,Y,O,h,PI,TAU,e,t,gl,spin})=>{
+ e(32,32,11,11,O);for(let k=0;k<5;k++){let v=k*TAU/5-PI/2;e(...spin(32,32,v,12),3,3,Y);let x=spin(32,32,v,20+2*h);t(B,2.8,...x,...spin(32,32,v,26+1.5*h));for(let o of [-1,1])t(C,2,...x,...spin(32,32,v+.23*o,15+2*h))}gl(26,28,4)
+});
+add(3,"scalpel","メス","Scalpel","めす 手術刀 外科 surgical blade knife",12, ({W,S,D,h,l,t,p,gl})=>{
+ p(W,30,26,53,6,56,8,55,16,50,23,37,30,34,34);l(S,2,36,26,50,15);gl(38+11*h,22-10*h,4);
+t(S,7,11,53,34,30);l(W,1.6,9,52,31,30);for(let k=0;k<6;k++)l(D,1.4,14+3*k,46-3*k,18+3*k,50-3*k)
+});
+add(3,"hemostat","止血鉗子","Hemostatic forceps","しけつかんし ペアン モスキート 鉗子 clamp hemostat",12, ({W,S,D,h,sin,cos,d,e,l,t,ring})=>{
+ let v=.04+.28*h;
+for(let o of [-1,1]){let x=32+o*24*sin(v),y=29+24*cos(v);t(S,3.2,x+o*2,y-5,32,29,32-o*22*sin(v),29-22*cos(v));l(D,1,32-o*14*sin(v),15,32-o*22*sin(v),8);ring(x+o*6,y,5,6,S,2.5);l(D,2,x+o*2,y-8,x-o*4,y-8)}
+e(32,29,3.1,3.1,W);d(32,29,1,1,D)
+});
+add(3,"needle-holder","持針器","Needle holder","じしんき ヘガール 縫合 surgery driver",12, ({Y,S,D,M,h,sin,cos,PI,e,l,t,ring,gl})=>{
+ let v=.04+.27*h;
+for(let o of [-1,1]){let x=32+o*32*sin(v),y=22+31*cos(v);t(S,3,x+o*2,y-5,32,22);t(S,3.5,32,22,32-o*(2+14*sin(v)),9);ring(x+o*6,y,5.8,5.7,Y,2.8);l(M,1.8,x+o*1,y-9,x-o*5,y-9)}
+e(32,22,3,3,D);gl(30,22,3);ring(37,11,9,6,S,1.4,PI*.64,PI*1.83)
+});
+add(3,"scissors","手術剪刀","Surgical scissors","せんとう クーパー メッツェンバウム はさみ surgical scissors",12, ({W,S,D,h,sin,cos,e,l,t,p,ring})=>{
+ let v=.07+.39*h;
+for(let o of [-1,1]){let x=32+o*23*sin(v),y=31+23*cos(v),X=32-o*25*sin(v),yy=31-25*cos(v);
+t(S,3.3,x+o*2,y-4,32,31);p(W,32-o*3,32,32+o*2,32,X+o*2,yy+6,X-o*2,yy,X-o*3,yy+12);ring(x+o*6,y,5.6,6,S,2.5)}
+e(32,31,3,3,D);l(S+2,1.5,31,30,33,32)
+});
+add(3,"tweezers","鑷子","Tissue forceps","せっし ピンセット 有鈎鑷子 tweezers",12, ({W,S,D,h,b,l,p})=>{
+ for(let o of [-1,1]){let x=32+o*(1+8*h);p(S,30,8,34,8,x+o*3,36,x,55,x-o*1.5,53,x-o*1.5,33);for(let k=0;k<5;k++){let y=21+k*3,X=32+(x-32)*(y-8)/26;l(D,1,X-1,y,X+2,y)}}
+b(29,6,6,9,W)
+});
+add(3,"suture","縫合針と糸","Suture needle","ほうごうしん 弯曲針 縫合糸 thread nylon",12, ({W,B,C,S,i,PI,d,p,q,ring,star})=>{
+ q(B-1,2,15,26,6,36+i*3,18,54,41,52,56,43+4*i);
+ring(34,25,19,16,S,2.3,.08,PI);p(W,50,27,53,27,52,17);d(15,26,1.5,1.5,B);star(34+9*i,41-2*i*i,2.4,C)
+});
+add(3,"stitches","単純結節縫合","Interrupted sutures","創閉鎖 傷 縫合 結紮 stitches skin suture",12, ({R,H,D,M,i,h,d,e,b,l,q})=>{
+ b(6,15,52,34,H,M);q(R-2,3+2*h,10,32,22,31,36,33,53,32);for(let x of [14,26,38,50]){d(x,25,2,2,M);d(x,40,2,2,M);l(D,2.6,x,25,x,40);e(x,25,2,2,D);l(D,1.7,x,25,x+4,20+i);l(D,1.7,x,25,x-3,19-i)}
+});
+add(3,"endoscope","軟性内視鏡","Flexible endoscope","ないしきょう ファイバー 胃カメラ endoscopy gastroscope",12, ({W,B,C,Y,S,D,i,d,e,b,l,z})=>{
+ z(D,5,16,32,13,46,26,55,49,51,53,38,44+3*i,30);
+b(10,13,13,23,S);b(12,7,9,7,D);e(23,21,6,6,D);e(23,21,3,3,C);l(W,2,23,21,23+2*i,18);
+e(44+3*i,29,9,8,D);e(43+3*i,30,4,4,B);d(48+3*i,25,1.8,1.8,Y+2);d(40+3*i,25,1.4,1.4,W+2)
+});
+add(3,"robot","手術支援ロボットアーム","Robotic arm","ロボット手術 手術ロボット surgical robot arm",12, ({W,C,S,D,i,j,h,d,e,b,l,t})=>{
+ let x=40+4*i,y=21+3*j,X=x+11,yy=y+13;
+b(6,48,24,8,S);b(11,39,14,9,W);t(W,10,18,39,17,19,x,y);t(S,7,x,y,X,yy);for(let pt of [[18,39],[17,19],[x,y],[X,yy]]){e(...pt,6,6,S);e(...pt,3.4,3.4,C);d(...pt,1.3,1.3,D)}
+t(S,3,X,yy+5,X-5,yy+13);for(let o of [-1,1])l(D,2,X-5,yy+13,X-6+o*(1+4*h),yy+19)
+});
+add(3,"lamp","無影灯","Surgical light","むえいとう 手術室 operating lamp",12, ({W,C,Y,S,D,h,sin,cos,PI,round,d,e,t})=>{
+ t(S,5,9,9,32,9,32,18);e(32,34,24,19,W);e(32,34,21,16,D);
+for(let k=0;k<6;k++){let v=k*PI/3;e(32+14*cos(v),34+10*sin(v),4.6,4.2,Y+round(h),S);d(32+14*cos(v),34+10*sin(v),2+h,2+h,W+2)}e(32,34,4,4,S);t(C,4,32,34,32,43)
+});
+add(3,"trocar","トロッカー","Trocar","トロカール 腹腔鏡 ポート laparoscopic port",12, ({W,B,G,S,D,h,b,l,t,p})=>{
+ let y=12-5*h;b(27,y,10,10,D);b(23,y,18,5,G);p(S,29,34-5*h,35,34-5*h,35,53-5*h,32,59-5*h,29,53-5*h);
+b(26,23,12,26,W);for(let k=0;k<5;k++)l(S-1,1.4,26,31+3*k,37,33+3*k);t(S,4,39,22,49,22);b(45,15,5,11,B);b(20,17,24,10,G);b(18,25,28,4,D)
+});
+add(3,"laparoscope","腹腔鏡","Laparoscope","硬性鏡 硬性内視鏡 camera laparoscopy",12, ({W,G,Y,S,D,h,l,t,star})=>{
+ t(S,4,10,54,46,18);t(D,10,38,26,48,16);t(S,5,36,23,30,15);t(D,7,44,10,54,20);t(G,3,36,23,41,28);l(W,1.6,14,48,33,29);star(10,53,2+3*h,Y)
+});
+add(3,"grasper","腹腔鏡用把持鉗子","Laparoscopic grasper","ラパロ 鉗子 腹腔鏡 手術 endoscopic forceps",12, ({G,S,D,h,e,t,ring})=>{
+ let v=1+5*h;t(S,4,17,39,44,17);for(let o of [-1,1])t(S,2,44,17,54+o*v*.55,10+o*v*.7);
+t(G,7,15,41,22,35);e(19,38,3,3,S);ring(12,51,5,6,D,3);ring(29+5*h,51,6,6,D,3);t(D,3,17,39,26+5*h,46);t(D,3,16,41,13,46)
+});
+add(3,"retractor","筋鈎","Surgical retractor","きんこう 開創器 レトラクター 鉤 鈎",12, ({W,C,S,h,b,l,p,star})=>{
+ p(S,13,10,34,10,34,16,23,16,23,47,47,47,47,55,13,55);
+b(11,8,23,8,W);b(32,45,18,10,S);b(44,37,9,18,W);l(W+2,2,16,22,16,44);star(19,19+24*h,2.5,C+1)
+});
+add(3,"cautery","電気メス","Electrosurgical pencil","でんきめす electrocautery 高周波",12, ({W,B,Y,O,S,D,i,h,t,q,star})=>{
+ q(D,3,45,17,51,12,57,17,56,33+3*i);t(S,2,10,53,23,40);t(W,9,22,41,46,17);t(B,4,31,30,34,27);t(Y,4,38,23,41,20);t(D,4,17,43,21,47);star(9,54,2+3*h,O);star(15,55,2-h,Y)
+});
+add(3,"suction","吸引管","Suction tip","吸引 嘴管 カニューレ suction tube",12, ({W,C,G,S,D,a,i,d,e,t,q,sin,PI})=>{
+ q(G-2,5,18,44,14,54,30,53,48,54+i*3);t(S,4,21,40,29,19,53,13);t(W,8,17,45,26,30);e(23,35,2.6,3,D);e(53,13,4,4,W);d(54,13,2,2,D);if(a>.04&&a<.96)d(53,24-7*a,2*sin(a*PI),3*sin(a*PI),C)
+});
+add(3,"stapler","皮膚縫合器","Skin stapler","ステープラー 皮膚 縫合 ホチキス staple",12, ({W,C,Y,S,D,h,box,b,l,p})=>{
+ p(W,10,15,46,15,54,22,49,32,22,32,18,48,9,48);b(8,44,13,6,S);p(C,21,32,47,31,44,40-5*h,23,44-5*h);b(15,19,13,7,D);for(let k=0;k<3;k++)box(17+k*4,20,2,5,Y);l(S-2,2,9,56,9,52,19,52,19,56)
+});
+add(3,"glove","手術用手袋","Surgical glove","滅菌手袋 ゴム手袋 手 術野 sterile gloves",12, ({C,G,i,b,t,f,u,q,gl})=>{
+ let v=i*1.3;
+for(let [x,y] of [[21,13],[29,9],[37,12],[45,18]])t(C,7,x,33,x+v,y);
+t(C,8,21,42,10-v,29);u(C,17,26,24,23,44,23,49,27,46,40,40,49,23,49,16,39);f(C,18,20,48,23,48,29,18,33);q(C-1,2,20,32,27,36,29,42);b(21,47,22,9,G);gl(25,33,5)
+});
+add(3,"mask","サージカルマスク","Surgical mask","マスク 感染対策 surgical face mask",12, ({W,B,C,S,h,l,p,ring})=>{
+ for(let x of [14,50])ring(x,32,9,12,S,2);let v=h*2;
+p(C+1,12,18,32,15-v,52,18,52,45,32,49+v,12,45);for(let y of [24,31,38]){l(B-1,1.5,15,y,32,y+3+v,49,y);l(W,1,15,y+1,32,y+4+v,49,y+1)}l(W,2,20,19,32,17-v,44,19)
+});
+add(3,"table","手術台","Operating table","しゅじゅつだい 手術室 OR bed",12, ({W,C,G,S,D,h,d,e,b,t})=>{
+ b(16,50,33,6,D);b(26,31,12,19,S);b(23,34,18,7,W);b(6,27,32,7,C);t(S,4,39,31,56,31-14*h);t(C,6,39,28,55,28-14*h);e(38,31,3,3,D);d(38,31,1.3,1.3,W);b(10,36,9,5,S);b(29,43,6,3,G)
+});
+add(4,"stethoscope","聴診器","Stethoscope","ちょうしんき 聴診 auscultation",12, ({W,B,C,S,D,h,e,q,z,gl})=>{
+ z(D,4,21,32,22,46,32,54,45,50,48,33);z(S,3,15,10,9,14,11,28,21,36,32,28,33,14,28,10);
+q(B,4,11,27,15,33,22,36,28,33,32,27);for(let x of [16,27])e(x,11,3,3.6,D);e(48,26,10,10,S);e(48,26,7,7,W);e(48,26,3+1.5*h,3+1.5*h,C);gl(42,20,4)
+});
+add(4,"ecg","心電図","Electrocardiogram","しんでんず ECG EKG 心電図波形 P波 QRS T波 心拍",24, ({W,R,P,D,box,b,l,wave})=>{
+ b(5,11,54,42,W);for(let x=9;x<58;x+=5)box(x,12,1,40,P+2);for(let y=15;y<53;y+=5)box(6,y,52,1,P+2);
+wave(8,34,48,18,R-1,2.1);l(D,1.5,8,48,9,48,9,43,12,43,12,48,14,48)
+});
+add(4,"monitor","生体情報モニター","Patient monitor","心電図モニター ECG EKG バイタルサイン 心拍計 SpO2",24, ({W,B,C,G,Y,S,D,e,box,b,q,wave})=>{
+ b(27,43,10,10,S);b(17,53,30,4,S);b(5,10,54,36,W);b(9,14,40,27,D-2);wave(12,26,34,10,G+1);
+for(let k=0;k<3;k++)q(C,1.4,12+k*11,37,15+k*11,33,18+k*11,35,22+k*11,37);
+for(let k=0;k<3;k++)e(54,18+8*k,1.7,1.7,[G,Y,S][k]);box(52,39,5,2,B)
+});
+add(4,"microscope","顕微鏡","Microscope","けんびきょう 光学顕微鏡 microscopy lab",12, ({W,B,C,S,D,h,e,b,l,t,z})=>{
+ z(S,8,33,20,46,21,52,31,47,45,35,51);
+b(12,51,40,6,W);b(25,43,10,8,B);b(10,38,32,4,D);b(18,35,13,3,C);
+let y=13+3*h;t(D,7,33,y-5,29,y+2);t(W,11,29,y+2,21,y+12);t(D,5,17,y+10,26,y+17);t(S,3,20,y+15,17,y+18);e(44,36,6,6,D);e(44,36,3,3,B);l(B,3,25,y+2,31,y+7)
+});
+add(4,"ct","CT装置","CT scanner","コンピュータ断層撮影 画像診断 computed tomography X線",12, ({W,C,G,S,D,r,h,e,box,b,p,spin})=>{
+ b(10,32,44,19,S);e(32,28,24,22,W);e(32,28,15,14,C);e(32,28,11,10,D);e(32,28,8,7,S-2);e(...spin(32,28,r,18),2,2,G);
+b(44,39,8,5,D);box(46,40,4,2,G);p(S,24,34,40,34,46,54,18,54);b(20,50,24,8,W);b(21,39+8*h,22,5,C)
+});
+add(4,"mri","MRI装置","MRI scanner","磁気共鳴画像診断 核磁気 magnetic resonance",12, ({W,B,C,G,S,D,h,e,box,b,p})=>{
+ p(S,8,22,21,10,49,10,57,19,57,46,45,53,9,49);b(7,17,39,34,W);e(26,32,16,16,B);e(26,32,12,12,D);e(29,30,7,8,S-2);b(48,22,7,9,D);box(50,24,3,3,G);
+p(C,19,35,30,35,53,49,33,49);b(32,48,22,8,W);b(26+9*h,39+6*h,14,4,W)
+});
+add(4,"syringe","注射器","Syringe","ちゅうしゃき 針 注射 採血 injection needle",12, ({W,B,C,S,D,h,l,t,p})=>{
+ let v=4*h;l(D,1.7,6,57,22,41);t(C,4,18,45,25,38);t(S,6,38,25,52-v,11+v);t(W,14,25,38,40,23);p(C,20,39,31+v,28-v,35+v,32-v,24,43);
+for(let k=0;k<5;k++)l(B-1,1.4,23+3*k,34-3*k,26+3*k,37-3*k);t(D,2.5,32,15,48,31);t(B,4,46-v,5+v,58-v,17+v)
+});
+add(4,"iv","点滴","IV infusion","てんてき 輸液 静脈注射 バッグ intravenous drip",12, ({W,B,C,S,D,a,d,box,b,ring,sin,PI})=>{
+ ring(32,10,5,5,S,2);b(18,13,28,29,W);box(20,25,24,15,C);box(23,16,2,21,W+2);for(let y=20;y<40;y+=4)box(35,y,y%8?7:4,1,D);
+b(29,43,6,4,S);b(27,47,10,12,W);if(a>.04&&a<.96)d(32,49+7*a,1.8*sin(a*PI),2.3*sin(a*PI),B);box(29,56,6,2,C)
+});
+add(4,"aed","自動体外式除細動器","AED","除細動器 救命 automated external defibrillator 電気ショック",12, ({W,R,G,Y,O,D,h,e,box,b,f,u})=>{
+ b(20,9,24,10,D);box(25,12,14,4,W);b(9,16,46,38,O);b(12,19,40,31,Y);u(R,31,27,38,23,43,28,41,34,31,42,20,33,20,26,25,23);
+f(W+2,32,24,26,32,32,32,29,40,38,30,32,30);e(46,45,3,3,h>.5?G+1:G-1);box(15,45,10,2,D)
+});
+add(4,"ultrasound","超音波診断装置","Ultrasound","ちょうおんぱ エコー プローブ sonography echo",12, ({W,C,S,D,i,d,box,b,t,p,q})=>{
+ b(9,8,39,31,W);b(12,11,33,25,D-2);p(S-1,28,13,42,30,35,34,22,34,15,30);q(W,2,21,25,29,28+i,37,25);d(28,24+i,4,3,D);
+b(25,39,8,6,S);p(W,11,45,45,45,51,54,6,54);for(let k=0;k<5;k++)box(13+k*5,48,3,3,S-1);
+q(D,2,49,52,56,50,55,31);t(W,5,55,30,53,20);t(C,4,49,20,57,18)
+});
+add(4,"cuff","血圧計","Sphygmomanometer","けつあつけい カフ blood pressure BP",12, ({W,R,B,S,D,i,PI,d,e,b,l,q,spin})=>{
+ b(7,14,25,29,B);b(8,16,14,25,D);l(W,1.4,16,18,16,38);q(D,2.6,16,44,19,54,37,49,45,33);q(D,2.6,27,43,34,55,51,52,53,46);e(52,43,5,8,D);
+e(43,22,13,13,S);e(43,22,10,10,W);for(let k=0;k<7;k++)d(...spin(43,22,PI+k*PI/6,8),1,1,D);l(R,2,43,22,...spin(43,22,4.6+i*.65,7));d(43,22,2,2,D)
+});
+add(4,"thermometer","体温計","Thermometer","たいおんけい 体温 fever temperature",12, ({W,B,C,Y,S,D,h,d,l,t,p,star})=>{
+ t(S,4,12,53,43,22);t(W,10,23,41,49,15);t(B,9,45,19,50,14);p(D,27,31,35,23,41,29,33,37);l(C+1,2,31,31,35,27);d(36,31,1.2,1.2,C+2);star(12,53,2+2*h,Y)
+});
+add(4,"pulseox","パルスオキシメータ","Pulse oximeter","SpO2 サチュレーション 酸素飽和度 oximetry",12, ({B,C,G,S,H,D,M,h,e,box,b})=>{
+ b(12,34,40,14,D);b(13,30,31,11,H);e(20,35,6,6,H,M);b(10,15-2*h,43,19,B);b(15,18-2*h,28,12,D-2);
+for(let x of [20,30]){box(x,20-2*h,7,2,C);box(x,24-2*h,7,1,C);box(x,27-2*h,7,2,C);box(x,20-2*h,2,x===20?5:9,C);box(x+5,20-2*h,2,9,C)}e(48,24-2*h,2,2,G);e(46,40,4,4,S)
+});
+add(4,"xray","胸部X線写真","Chest radiograph","胸部レントゲン X-ray 肺 胸郭 CXR",12, ({W,S,D,h,d,e,box,b,q})=>{
+ b(10,6,44,52,D-1);box(30,9,4,44,S);
+for(let o of [-1,1]){let x=32+o*10;e(x,32,8,16+h,D-2,S);for(let k=0;k<6;k++)q(S,1.3,32+o*3,16+5*k,x,18+5*k,32+o*17,23+5*k);q(W,2,32+o*3,17,x,15,32+o*17,13)}
+d(35,41,7,10,S+1);q(S+1,2,15,48,23,45,33,48,42,46,49,49)
+});
+add(4,"centrifuge","遠心分離機","Centrifuge","えんしんぶんりき 遠心 検査室 laboratory",12, ({W,R,B,C,G,S,D,r,sin,cos,PI,e,box,b})=>{
+ b(10,26,44,26,W);e(32,25,22,14,S);e(32,25,18,11,D);
+for(let k=0;k<6;k++){let v=r+k*PI/3;e(32+13*cos(v),25+7*sin(v),3,2.5,k%2?R:C)}
+e(32,25,4,3,S);b(16,42,14,6,D);box(18,44,8,2,G);e(44,45,3,3,B)
+});
+add(4,"otoscope","耳鏡","Otoscope","じきょう 耳鼻科 耳 otoscopy ear",12, ({C,Y,S,D,h,e,l,t,p,gl,star})=>{
+ t(D,10,31,27,25,52);for(let k=0;k<5;k++)l(S,1.4,24-k,33+4*k,34-k,35+4*k);p(D,10,15,31,11,35,31,10,20);e(38,21,12,13,S);e(38,21,9,10,D);e(38,21,6,7,C);gl(35,17,4);star(10,17,2+2*h,Y)
+});
+add(4,"hammer","打腱器","Reflex hammer","だけんき 神経診察 深部腱反射 neurological",12, ({R,B,S,D,i,h,t,p,gl})=>{
+ let x=37+6*i,y=20+2*h;t(S,4,17,54,x,y);t(B,6,17,54,24,42);p(R-1,x-15,y-1,x-9,y-11,x+15,y+4,x+10,y+12);t(D,5,x-3,y-5,x+4,y+4);gl(x-10,y-4,3)
+});
+add(4,"scale","体重計","Weighing scale","たいじゅうけい 体重 健診 weight",12, ({W,R,B,C,D,i,abs,d,e,b,l,spin})=>{
+ b(10,9,44,46,W);b(14,13,36,38,C);e(32,23,13,9,W);for(let k=0;k<7;k++)d(...spin(32,23,k*.45+3.32,7),1,1,D);
+l(R,2,32,26,...spin(32,23,4.7+i*.8,6));for(let x of [21,43]){e(x,41,4,7,B,B-2);for(let k=-1;k<2;k++)d(x+k*3,32+abs(k),1,1.4,D)}
+});
+add(4,"ventilator","人工呼吸器","Ventilator","じんこうこきゅうき 呼吸管理 mechanical ventilation",12, ({W,B,C,G,D,h,e,b,l,z})=>{
+ b(12,9,32,43,W);b(16,13,24,17,D);for(let k=0;k<2;k++)l(G+1,1.4,18+k*10,26,19+k*10,18-2*h,23+k*10,18-2*h,26+k*10,26);for(let x of [20,29,37])e(x,36,2.5,2.5,B);
+z(C,4,21,45,23,55,48,54,55,36,52,23);for(let k=0;k<5;k++)l(D,1,50,26+4*k,57,25+4*k);e(51,19,5,6+h,C+1)
+});
+add(4,"wheelchair","車椅子","Wheelchair","くるまいす 車いす 移動 リハビリ rehabilitation",12, ({W,B,C,S,D,r,PI,d,e,l,t,spin})=>{
+ t(S,3,7,10,15,10,20,35,44,35,49,49,57,49);t(B,6,16,16,20,32,41,32);e(22,42,15,15,D);d(22,42,12,12,W);
+for(let k=0;k<8;k++)l(S-1,1.6,22,42,...spin(22,42,k*PI/4+r/8,12));e(22,42,3,3,C);e(48,52,5,5,D);d(48,52,2,2,S)
+});
+add(5,"capsule","カプセル剤","Capsule","くすり 薬 カプセル 内服薬 medication pill drug",12, ({W,R,i,j,l,t,u,gl})=>{
+ let x=i*2,y=j*1.5;t(W,21,20+x,43+y,44+x,19+y);
+u(R,13+x,35+y,24+x,25+y,39+x,40+y,27+x,52+y,18+x,53+y,11+x,47+y);l(R-2,1.6,24+x,25+y,39+x,40+y);
+gl(16+x,39+y,5);l(W+2,3,33+x,23+y,41+x,15+y)
+});
+add(5,"tablet","錠剤","Tablets","じょうざい 薬 丸薬 pill medication",12, ({W,C,Y,O,S,h,e,l,star})=>{
+ e(41,23,14,14,Y);e(41,19,14,12,Y+1);l(O-1,2,32,12,49,27);l(Y+2,1.6,34,12,50,25);
+e(24,43,17,13,S);e(24,38,17,13,W);l(S,2.4,10,43,38,33);l(W+2,1.6,10,41,37,31);star(49,37,2+3*h,C)
+});
+add(5,"blister","PTPシート","Blister pack","錠剤シート くすり 薬 包装 tablet packaging",12, ({W,R,P,C,S,h,e,b,gl,star})=>{
+ b(12,7,40,50,W);for(let x of [23,41])for(let y of [16,32,48]){e(x,y,7,6,S+1,S-1);e(x,y,5,4.5,P,R-2);gl(x-3,y-2,3)}
+star(48,11+36*h,2.5,C)
+});
+add(5,"bottle","薬瓶","Medicine bottle","やくびん 薬剤 ボトル 処方 pharmacy",12, ({W,G,O,S,h,box,b,gl})=>{
+ b(22,14,20,9,O);b(15,21,34,35,O);b(18,8,28,10,W);for(let x=21;x<46;x+=4)box(x,9,1,8,S);
+b(16,29,32,20,W);box(29,32,6,14,G);box(25,36,14,6,G);gl(20,24,4+3*h)
+});
+add(5,"vial","バイアル","Vial","注射薬 瓶 ワクチン vaccine",12, ({W,B,C,S,a,d,box,b,gl,sin,PI})=>{
+ b(24,13,16,10,C+1);b(19,21,26,35,W);box(21,33,22,21,B);b(19,28,26,18,C+2);box(24,32,16,3,B-1);box(24,38,10,2,S-1);b(21,7,22,9,S);b(23,6,18,4,B);if(a>.04&&a<.96)d(27,52-5*a,1.6*sin(PI*a),1.7*sin(PI*a),W+2);gl(22,25,4)
+});
+add(5,"ampoule","アンプル","Ampoule","注射薬 ガラス 薬剤 glass ampule",12, ({W,B,Y,O,a,d,box,u,gl,sin,PI})=>{
+ u(W,27,7,37,7,39,12,36,23,42,34,42,55,22,55,22,34,28,23,25,12);
+box(24,36,16,18,O);box(27,36,2,16,Y+2);box(27,20,10,3,B);d(32,15,2,2,B-1);if(a>.04&&a<.96)d(35,50-12*a,1.5*sin(PI*a),2*sin(PI*a),Y+2);gl(28,11,4)
+});
+add(5,"inhaler","吸入器","Inhaler","きゅうにゅうき 喘息 薬剤 MDI asthma",12, ({W,B,C,G,S,D,h,box,b})=>{
+ b(19,6+5*h,20,19,S);b(15,16,28,37,C);b(18,21,22,19,B);box(22,24,3,13,B+2);b(33,40,22,13,G);b(49,38,8,17,D);box(24,43,6,3,W)
+});
+add(5,"eyedrops","点眼薬","Eye drops","目薬 てんがん 眼科 ophthalmic",12, ({W,B,C,D,a,d,e,b,p,drop,sin,PI})=>{
+ b(18,9,28,26,C);b(19,15,26,13,W);e(32,21,7,4,B);d(32,21,2,3,D);p(W,22,36,42,36,35,43,34,47,30,47,29,43);b(21,33,22,5,B);if(a>.04&&a<.96)drop(32,48+11*a*a,2.9*sin(PI*a),C)
+});
+add(5,"tube","試験管","Test tube","しけんかん 検体 化学実験 lab specimen",12, ({W,C,G,D,a,i,d,box,b,u})=>{
+ u(W,22,11,42,11,42,48,38,54,32,56,25,53,22,48);u(G,24,30+i,40,30-i,40,48,35,53,29,53,24,48);b(19,8,26,6,C+1);box(26,17,2,31,W+2);for(let y=19;y<34;y+=5)box(35,y,5,1,D);
+for(let k=0;k<3;k++)d(30+k*3,48-17*((a+k/3)%1),1.6,1.6,G+2)
+});
+add(5,"petri","シャーレ","Petri dish","培養皿 平皿 検査 lab agar plate",12, ({W,C,Y,O,M,r,sin,cos,d,e,b,q})=>{
+ e(32,37,25,13,C+1);b(7,28,50,9,C+1);e(32,28,25,13,W);e(32,28,22,10,Y,M);for(let k=0;k<11;k++){let x=32+cos(k*2.4)*(5+k*1.35),y=28+sin(k*2.4)*(2+k*.6);d(x,y,2.1+.45*sin(k+r),1.6,k%2?O-1:W+2)}q(W,1.5,10,35,16,39,24,41)
+});
+add(5,"flask","三角フラスコ","Erlenmeyer flask","フラスコ 実験室 検査 lab chemistry",12, ({W,C,S,D,a,i,d,box,b,l,p})=>{
+ p(W,25,10,39,10,39,24,55,50,52,55,12,55,9,50,25,24);p(C,23,34+i,41,34-i,52,51,13,51);b(22,8,20,5,S+1);for(let k=0;k<3;k++)box(32,17+k*5,6,1,D);
+for(let k=0;k<4;k++)d(23+k*5,48-12*((a+.25*k)%1),2,2,C+2);l(W+2,2,16,48,22,37)
+});
+add(5,"bloodbag","輸血バッグ","Blood bag","血液製剤 赤血球 輸血 transfusion",12, ({W,R,P,S,i,box,b,t,ring,drop})=>{
+ ring(32,10,6,5,S,2);b(15,14,34,36,W);box(17,21,30,27,R-1);b(22,25,20,16,W);drop(32,34,4,R);b(21,51,6,6,S);t(S,3,39,50,39,56,48+3*i,56);box(19,23,2,21,P)
+});
+add(5,"ambulance","救急車","Ambulance","きゅうきゅうしゃ 救急 救命 EMS emergency",12, ({W,R,C,Y,S,D,r,h,round,e,box,b,l,p,spin})=>{
+ b(16,13,13,6,R);b(34,14,9,5,R);box(18,14,4+round(4*h),3,Y+2);
+p(W,5,19,40,19,49,23,55,34,59,36,59,48,5,48);b(9,23,14,10,C);b(27,23,9,10,C);p(C,40,23,47,24,53,33,40,33);
+box(5,37,54,4,R);box(40,34,2,11,S-1);box(54,38,5,4,Y);box(4,43,6,3,D);box(54,45,6,3,D);
+for(let x of [17,47]){e(x,48,6,6,D);e(x,48,3,3,S);l(D,1,...spin(x,48,r,2),x,48)}
+});
+add(5,"doctor","白衣の医師","Physician","医者 いし 医療者 白衣 聴診器 doctor clinician",12, ({figure})=>{
+ figure(0)
+});
+add(5,"surgeon","手術着の医療者","Surgeon in scrubs","外科医 医師 スクラブ 医療者 surgical mask doctor",12, ({figure})=>{
+ figure(1)
+});
+add(5,"nurse","看護師","Nurse","かんごし ナース 医療者 nursing",12, ({figure})=>{
+ figure(2)
+});
+add(5,"hospital","病院","Hospital","びょういん 医療機関 施設 clinic",12, ({W,B,C,G,S,D,h,box,b})=>{
+ b(6,25,52,30,S+1);b(18,11,28,44,W);b(16,8,32,5,C);
+box(29,16,6,14,G);box(25,20,14,6,G);for(let x of [10,49])for(let y of [29,38,47])b(x,y,5,5,B,D);
+b(22,34,20,5,C);b(24,40,16,15,D);box(25,41,7-4*h,13,C);box(32+4*h,41,7-4*h,13,C);b(5,55,54,3,S)
+});
+add(5,"bed","病床","Hospital bed","病室 ベッド 患者 入院 ward patient",12, ({W,B,C,S,D,h,d,e,b,l,t,u})=>{
+ for(let x of [14,49]){t(S,4,x,39,x,50);e(x,52,4,4,D);d(x,52,1.6,1.6,S)}
+b(7,34,50,8,S);b(8,28,48,9,W);e(19,26,10,5,W);
+u(C,26,28,33,22-2*h,48,22,54,29,53,37,27,37);
+b(6,14,5,29,B);b(53,22,6,21,B);l(W,2,31,26-h,37,25-h)
+});
+add(5,"kit","救急バッグ","First aid kit","救急箱 ファーストエイド 応急手当 emergency",12, ({W,G,Y,D,h,e,box,b,star})=>{
+ b(22,10,20,12,D);box(26,14,12,7,W);b(7,19,50,34,G);b(7,22,50,13,G+1);for(let x of [13,45])b(x,31,6,8,Y);
+e(32,36,11,11,G-1);box(29,28,6,16,W+2);box(24,33,16,6,W+2);star(50,19,2+2*h,Y)
+});
+add(5,"bandage","絆創膏","Adhesive bandage","ばんそうこう 創傷 救急 plaster",12, ({W,C,Y,S,H,M,h,d,l,t,p,star})=>{
+ t(H,18,16,48,48,16);p(W,17,32,32,17,47,32,32,47);for(let o of [-1,1])for(let k of [-4,0,4])d(32+o*16+k*.65,32-o*16+k*.65,1.1,1.1,M);
+for(let k of [0,5,10])l(S+1,1,23+k,32+k,32+k,23+k);star(13,16,2+3*h,Y);star(50,47,3-h*2,C)
+});
+</script>
+<script>
+'use strict';
+const standalone='<!doctype html>\n'+document.documentElement.outerHTML;
+const $=id=>document.getElementById(id);
+const paths={
+ heart:'M20.6 5.8a5.5 5.5 0 0 0-7.8 0L12 6.6l-.8-.8a5.5 5.5 0 1 0-7.8 7.8L12 22l8.6-8.4a5.5 5.5 0 0 0 0-7.8Z',
+ help:'M22 12A10 10 0 1 1 2 12a10 10 0 0 1 20 0M9 9a3 3 0 1 1 4 2.8c-1 .4-1 1.1-1 2.2m0 3h.01',
+ code:'M8 6l-6 6 6 6m8-12 6 6-6 6M14 3l-4 18',
+ search:'M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0m-2.4 5.6L22 22',
+ grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ organ:'M3 12C-1 5 8 1 12 7c4-6 13-2 9 5L12 21 6 15M2 12h6l2-3 3 6 2-3h6',
+ cell:'M21 11c2 5-4 11-10 10S1 15 3 9s9-8 13-6 4 4 5 8M15 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0M16 7h.1M6 13h.1',
+ germ:'M19 12a7 7 0 1 1-14 0 7 7 0 0 1 14 0M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2M10 10h.1M14 13h.1M10 15h.1',
+ cut:'M4 8a3 3 0 1 0 2-5 3 3 0 0 0-2 5Zm0 8a3 3 0 1 1 2 5 3 3 0 0 1-2-5ZM8 8l13 11M8 16 21 5',
+ device:'M2 9V4h20v13H2v-5h5l2-4 3 6 2-4 2 2h3m-7 5v3m-5 0h10',
+ pill:'M4 12 12 4a5.5 5.5 0 0 1 8 8l-8 8a5.5 5.5 0 0 1-8-8ZM8 8l8 8',
+ close:'M5 5l14 14M19 5 5 19',up:'M5 12l7-7 7 7M12 6v14',down:'M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5',
+ copy:'M8 8h12v13H8zM4 16V3h12',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',
+ play:'M6 4v16l14-8Z',pause:'M7 5h3v14H7zm7 0h3v14h-3z',step:'M5 5v14l10-7ZM19 5v14'
+};
+function icon(name){return '<svg viewBox="0 0 24 24" aria-hidden="true" class="'+(name==='heart'?'heart':'ico-'+name)+'"><path d="'+paths[name]+'"/></svg>'}
+document.querySelectorAll('[data-ico]').forEach(el=>el.outerHTML=icon(el.dataset.ico));
+function branding(){
+ const glyphs={M:[17,27,31,21,17,17,17],E:[31,16,16,30,16,16,31],D:[30,17,17,17,17,17,30],P:[30,17,17,30,16,16,16],I:[31,4,4,4,4,4,31],X:[17,17,10,4,10,17,17],L:[16,16,16,16,16,16,31],A:[14,17,17,31,17,17,17],T:[31,4,4,4,4,4,4],S:[15,16,16,14,1,1,30]};
+ const word=$('wordmark');word.width=88;let ctx=word.getContext('2d'),x=0;
+ for(const c of 'MED PIXEL ATLAS'){
+   ctx.fillStyle=x>17&&x<52?'#07877d':'#182c40';
+   if(glyphs[c])glyphs[c].forEach((row,k)=>{for(let t=0;t<5;t++)if(row&(16>>t))ctx.fillRect(x+t,1+k,1,1)});
+   x+=c===' '?5:6
+ }
+ let g=$('mark').getContext('2d');
+ function block(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+ function cross(x,y,w,c){block(x-w,y-3*w,2*w,6*w,c);block(x-3*w,y-w,6*w,2*w,c)}
+ cross(10,11,3,'#182c40');cross(10,10,3,'#182c40');
+ for(const [x,y,w,h] of [[8,2,4,16],[2,8,16,4]])block(x,y,w,h,'#26c7aa');
+ block(8,2,4,1,'#affde8');block(2,8,5,1,'#affde8');block(8,16,4,2,'#078a88');block(13,11,5,1,'#078a88');block(8,4,1,3,'#bcffed')
+}
+function landscape(){
+ const c=$('scene'),g=c.getContext('2d');g.imageSmoothingEnabled=false;
+ const ink='#223d58',white='#fffef6',wall='#d7eced',sea='#11847f',glass='#77d4dd';
+ const rect=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
+ function panel(x,y,w,h,col,edge=ink){rect(x+1,y,w-2,h,edge);rect(x,y+1,w,h-2,edge);rect(x+1,y+1,w-2,h-2,col)}
+ function sprite(id,x,y,n,frame=0){const cv=document.createElement('canvas');paint(cv,atlas[id].draw,0,frame);g.drawImage(cv,x,y,n,n)}
+ function cloud(x,y,n){
+   for(let [dx,dy,w,h] of [[0,0,25,2],[3,-2,18,2],[6,-4,8,3],[8,-6,5,2],[16,-3,4,2]])rect(x+dx*n,y+dy*n,w*n,h*n,'#fcffff')
+   rect(x+4*n,y+2*n,14*n,1,'#c4e8ed')
+ }
+ function spark(x,y,n,col){rect(x,y-2*n,n,5*n,col);rect(x-2*n,y,5*n,n,col);rect(x-n,y-n,3*n,3*n,col)}
+ cloud(47,28,1);cloud(114,18,1);cloud(245,19,2);cloud(181,13,1);cloud(295,36,1);
+ for(let k=0;k<23;k++){
+   let x=43+k*13,y=47+Math.round(Math.sin(17*k)*8);
+   rect(x,y,12,35,'#b4e4e5');rect(x+2,y-3,6,3,'#b4e4e5');
+   for(let j=0;j<3;j++)for(let a=0;a<4;a++)rect(x+2+j*3,y+3+a*5,2,3,'#d7f2ee')
+ }
+ function bush(x,y,n,c1,c2){
+   rect(x-3*n,y-2*n,6*n,3*n,c1);rect(x-2*n,y-4*n,4*n,4*n,c1);rect(x-n,y-5*n,2*n,3*n,c1);
+   rect(x-3*n,y-1*n,6*n,2*n,c2);rect(x+n,y-3*n,n,2*n,c2);rect(x-2*n,y-3*n,2*n,n,'#a6e49c')
+ }
+ for(let k=0;k<24;k++)bush(44+12*k,76,2+k%3,'#84d9b4','#5cbda8');
+ rect(26,74,290,16,'#99dfaf');rect(28,77,288,2,'#65c699');rect(35,81,281,9,'#87a5b6');rect(32,80,284,2,'#e5f3df');rect(34,82,282,1,'#518b9a');
+ for(let x=42;x<316;x+=24)rect(x,86,14,1,white);
+ // Terraced hospital, a green medical cross, alternating panes and an entrance.
+ function wing(x,y,w,h){
+   panel(x,y,w,h,white);rect(x+w-5,y+1,4,h-2,'#b2d0dd');rect(x+1,y+3,w-6,2,'#c8e1e6');
+   panel(x-1,y-2,w+2,5,sea);rect(x,y-1,w,1,'#5bdebe');
+   for(let j=0;j<3;j++)for(let k=0;k<Math.floor((w-3)/9);k++){
+     const xx=x+3+9*k,yy=y+7+j*10;panel(xx,yy,6,7,glass,'#315c79');rect(xx+1,yy+1,2,3,'#dcfcff');rect(xx+1,yy+5,4,1,'#459db9')
+   }
+ }
+ panel(164,17,16,16,wall);rect(167,20,10,1,'#7594a8');rect(167,23,10,1,'#7594a8');rect(205,12,1,16,ink);rect(200,16,11,1,ink);
+ wing(116,40,38,37);wing(192,35,47,42);wing(147,24,51,53);
+ panel(159,17,26,24,white);rect(169,21,6,16,sea);rect(164,26,16,6,sea);rect(169,21,5,4,'#24b49d');
+ panel(158,54,29,23,'#9bbdcb');panel(154,52,37,6,sea);rect(155,53,35,2,'#42d7b4');panel(161,59,23,18,'#224d65');rect(163,60,9,16,glass);rect(173,60,9,16,glass);rect(165,61,2,10,'#d1f8ff');rect(175,61,2,10,'#d1f8ff');rect(156,76,33,2,ink);
+ for(const [x,y,n] of [[67,76,3],[110,76,2],[142,76,2],[231,77,3],[278,75,4],[306,75,5]]){
+   rect(x-1,y-9,3,10,'#61665e');bush(x,y-9,n,'#3ebb92','#218f80');bush(x-5,y,2,'#75d586','#48ad79')
+ }
+ const fade=g.createLinearGradient(8,0,78,0);fade.addColorStop(0,'#ddf7f4');fade.addColorStop(1,'#ddf7f400');g.fillStyle=fade;g.fillRect(0,0,80,90);
+ rect(75,81,62,2,'#668897');sprite(112,69,30,64,6);
+ rect(210,83,67,2,'#668897');sprite(114,234,33,53,2);sprite(113,198,28,60,1);
+ const px=['01100110','12211221','13222221','12222221','01222210','00122100','00011000'];
+ px.forEach((row,k)=>[...row].forEach((v,m)=>{if(v!=='0')rect(91+m*2,13+k*2,2,2,[null,ink,'#ff626d','#ffe4ca'][v])}));
+ for(let [x,y,n] of [[79,33,1],[120,29,1],[144,11,1],[222,23,1],[271,32,1],[286,49,1],[63,49,1]]){spark(x,y,n,ink);rect(x,y-1,1,3,'#ffe870');rect(x-1,y,3,1,'#ffe870')}
+}
+branding();landscape();
+const detail=$('detail'),grid=$('grid'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let style=0,category=-1,onlySaved=false,motion=!reduced.matches,selected=null,list=[],frame=0,running=true,start=0,base=0,zoom=0,scale=4;
+let likes=new Set();
+try{likes=new Set(JSON.parse(localStorage.getItem('medPixelFavorites')||'[]').filter(id=>atlas.some(m=>m.id===id)))}catch{}
+const recommended='heart lungs brain microscope syringe doctor kidney dna erythrocyte capsule ambulance stethoscope stomach neuron envelope hemostat robot surgeon liver antibody ecg scalpel iv hospital'.split(' ');
+const pad=(n,k=2)=>String(n).padStart(k,'0');
+const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96));
+const vocab=['anatomy organs','cells tissue development','microbe immunity','surgery surgical','equipment diagnostics','clinical pharmacy'];
+atlas.forEach(m=>{
+ m.words=norm([m.ja,m.en,m.tags,m.id,groups[m.group],vocab[m.group],pad(m.num,3)].join(' '));
+ m.rank=recommended.includes(m.id)?recommended.indexOf(m.id):1000+m.num
+});
+$('stats').textContent=atlas.length+' MOTIFS  ×  '+styles.length+' STYLES  /  '+atlas.length*styles.length+' SPRITES';
+function toggle(el,on){el.setAttribute('aria-pressed',String(on))}
+function btn(title,fn,cls=''){let el=document.createElement('button');el.innerHTML=title;el.className=cls;el.onclick=fn;return el}
+function showStyle(s){
+ style=s;
+ for(const id of ['styles','dStyles'])Array.from($(id).children).forEach((el,k)=>toggle(el,k===s));
+ for(const el of observed)drawCard(el,performance.now(),true);
+ if(detail.open){setMeta();drawBig()}
+}
+for(const id of ['styles','dStyles'])styles.forEach(([name],s)=>{
+ const el=btn(name,()=>showStyle(s));toggle(el,s===style);el.title=name+' · '+styles[s][1]+' px';
+ if(id==='styles'){const sample=document.createElement('canvas');paint(sample,atlas[0].draw,s,0);el.prepend(sample)}
+ $(id).append(el)
+});
+['すべて',...groups].forEach((name,k)=>{
+ const el=btn(icon(['grid','organ','cell','germ','cut','device','pill'][k])+name,()=>{category=k-1;refresh();el.scrollIntoView({block:'nearest',inline:'nearest'})},'pill');
+ $('cats').append(el)
+});
+const observed=new Set();
+function drawCard(cv,now,force=false){
+ const m=cv.item,f=motion?Math.floor(now*m.fps/1000)%24:0;
+ if(force||cv.last!==f||cv.st!==style){paint(cv,m.draw,style,f);cv.last=f;cv.st=style}
+}
+const observer=new IntersectionObserver(entries=>{
+ for(const e of entries){
+   const cv=e.target;
+   if(e.isIntersecting&&cv.isConnected){observed.add(cv);drawCard(cv,performance.now(),true)}
+   else observed.delete(cv)
+ }
+},{rootMargin:'80px'});
+function syncLiked(){
+ $('nSaved').textContent=likes.size;toggle($('saved'),onlySaved);
+ for(const el of document.querySelectorAll('[data-favorite]')){
+   let on=likes.has(el.dataset.favorite);toggle(el,on);
+   const name=atlas.find(m=>m.id===el.dataset.favorite)?.ja||'';
+   el.setAttribute('aria-label',name+(on?'をお気に入りから削除':'をお気に入りに追加'))
+ }
+}
+function like(m){
+ if(likes.has(m.id))likes.delete(m.id);else likes.add(m.id);
+ try{localStorage.setItem('medPixelFavorites',JSON.stringify([...likes]))}catch{notify('お気に入りはこの表示中のみ保存されます')}
+ if(onlySaved&&!detail.open)refresh();else syncLiked()
+}
+function refresh(){
+ const words=norm($('search').value).trim().split(/\s+/);
+ list=atlas.filter(m=>(category<0||m.group===category)&&(!onlySaved||likes.has(m.id))&&words.every(w=>m.words.includes(w)));
+ if($('sort').value==='pick')list.sort((a,b)=>a.rank-b.rank);
+ if($('sort').value==='ja')list.sort((a,b)=>a.ja.localeCompare(b.ja,'ja'));
+ Array.from($('cats').children).forEach((el,k)=>toggle(el,k-1===category));
+ $('result').innerHTML='<strong>'+list.length+'</strong> モチーフ<small>'+list.length*styles.length+' 点・全 '+styles.length+' スタイル</small>';
+ $('empty').hidden=!!list.length;
+ $('none').textContent=onlySaved&&!likes.size?'ハートを押すと、ここにお気に入りが並びます。':'該当する素材がありません。検索語やカテゴリを変更してください。';
+ observer.disconnect();observed.clear();grid.replaceChildren();
+ const frag=document.createDocumentFragment();
+ for(const m of list){
+   const card=document.createElement('article');card.className='card';
+   const pick=btn('<span class="art"><span class="num">#'+pad(m.num,3)+'</span></span><span class="label"><b>'+m.ja+'</b><small lang="en">'+m.en+'</small></span>',()=>openItem(m),'pick');
+   const cv=document.createElement('canvas');cv.item=m;pick.firstChild.append(cv);observer.observe(cv);
+   pick.title=m.ja+' / '+m.en;const fav=btn(icon('heart'),()=>like(m),'like');fav.dataset.favorite=m.id;
+   card.append(pick,fav);frag.append(card)
+ }
+ grid.append(frag);syncLiked()
+}
+function clearAll(){onlySaved=false;category=-1;$('search').value='';refresh()}
+$('saved').onclick=()=>{onlySaved=!onlySaved;category=-1;$('search').value='';refresh()};
+$('reset').onclick=clearAll;
+$('home').onclick=e=>{e.preventDefault();clearAll();scrollTo(0,0)};
+$('search').oninput=$('sort').onchange=refresh;
+$('guide').onclick=()=>$('help').showModal();
+$('motion').onclick=()=>{motion=!motion;$('motion').setAttribute('aria-checked',String(motion));for(const cv of observed)drawCard(cv,performance.now(),true)};
+$('motion').setAttribute('aria-checked',String(motion));
+$('totop').onclick=()=>scrollTo(0,0);addEventListener('scroll',()=>{$('totop').hidden=scrollY<650},{passive:true});
+function drawBig(){
+ const m=selected,cv=$('big');paint(cv,m.draw,style,frame);
+ const stage=$('stage'),room=Math.min(stage.clientWidth,stage.clientHeight);
+ const width=(zoom?cv.width*zoom:Math.min(cv.width*5,room*.9))+'px';
+ if(cv.style.width!==width){cv.style.width=width;stage.scrollLeft=(stage.scrollWidth-stage.clientWidth)/2;stage.scrollTop=(stage.scrollHeight-stage.clientHeight)/2}
+ $('frame').value=frame;$('framenum').textContent=pad(frame+1)+' / 24'
+}
+function play(on){
+ running=on;base=frame;start=performance.now();
+ $('play').innerHTML=icon(on?'pause':'play');$('play').setAttribute('aria-label',on?'一時停止':'再生')
+}
+function setMeta(){
+ const n=styles[style][1];
+ $('meta').textContent=n+' × '+n+' px   /   24 frames   /   '+selected.fps+' fps';
+ $('scale').replaceChildren(...[1,2,4,8].map(k=>new Option(k+'×  ·  '+n*k+' px',k,false,k===scale)))
+}
+function openItem(m){
+ selected=m;frame=0;
+ $('title').textContent=m.ja;$('eng').textContent=m.en;$('serial').textContent='#'+pad(m.num,3);$('cat').textContent=groups[m.group];
+ $('saveOne').dataset.favorite=m.id;
+ $('pos').textContent=(list.indexOf(m)+1)+' / '+list.length;
+ $('prev').disabled=$('next').disabled=list.length<2;
+ if(!detail.open){detail.showModal();play(motion)}else play(running);
+ detail.scrollTop=0;syncLiked();setMeta();drawBig()
+}
+function move(step){openItem(list[(list.indexOf(selected)+step+list.length)%list.length])}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+$('saveOne').onclick=()=>like(selected);
+$('zoom').onchange=()=>{zoom=+$('zoom').value;drawBig()};
+$('scale').onchange=()=>{scale=+$('scale').value};
+$('play').onclick=()=>play(!running);
+$('nextFrame').onclick=()=>{play(false);frame=(frame+1)%24;drawBig()};
+$('frame').oninput=()=>{play(false);frame=+$('frame').value;drawBig()};
+function chooseBG(el,col){
+ for(const s of document.querySelectorAll('.swatch'))toggle(s,s===el);
+ $('stage').classList.toggle('checker',!col);$('stage').style.backgroundColor=col
+}
+document.querySelectorAll('[data-bg]').forEach(el=>el.onclick=()=>chooseBG(el,el.dataset.bg));
+$('tint').oninput=e=>{let el=e.target.parentElement;el.style.background=e.target.value;chooseBG(el,e.target.value)};
+document.querySelectorAll('[data-close]').forEach(el=>el.onclick=()=>el.closest('dialog').close());
+document.querySelectorAll('dialog').forEach(el=>el.onclick=ev=>{if(ev.target===el){let b=el.getBoundingClientRect();if(ev.clientX<b.left||ev.clientX>b.right||ev.clientY<b.top||ev.clientY>b.bottom)el.close()}});
+detail.onclose=()=>{if(onlySaved)refresh();$('message').hidden=true};
+addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey||$('manual').open||$('help').open)return;
+ if(detail.open){
+   if(e.target.matches('input,select'))return;
+   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(e.key==='ArrowLeft'?-1:1)}
+   if(e.code==='Space'&&!e.repeat){e.preventDefault();play(!running)}
+ }else if(e.key==='/'&&document.activeElement!==$('search')){e.preventDefault();$('search').focus()}
+});
+addEventListener('resize',()=>{if(detail.open)drawBig()});
+function tick(now){
+ if(!document.hidden){
+   if(detail.open){if(running){let f=(base+Math.floor(Math.max(0,now-start)*selected.fps/1000))%24;if(frame!==f){frame=f;drawBig()}}}
+   else if(motion&&!$('help').open)for(const cv of observed)drawCard(cv,now)
+ }
+ requestAnimationFrame(tick)
+}
+let toastTimer;
+function notify(msg){
+ const el=$('message');(detail.open?detail:document.body).append(el);el.textContent=msg;el.hidden=false;
+ clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,2400)
+}
+function saveFile(blob,name){
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.download=name;a.href=url;document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+function pngCanvas(m,s,f,k,sheet=false){
+ const n=styles[s][1]*k,out=document.createElement('canvas'),cv=document.createElement('canvas');
+ out.width=n*(sheet?6:1);out.height=n*(sheet?4:1);
+ const ctx=out.getContext('2d');ctx.imageSmoothingEnabled=false;
+ for(let t=0;t<(sheet?24:1);t++){paint(cv,m.draw,s,sheet?t:f);ctx.drawImage(cv,t%6*n,Math.floor(t/6)*n,n,n)}
+ return out
+}
+function exportPNG(sheet){
+ const name=selected.id+'-'+styles[style][0]+'-'+scale+'x-'+(sheet?'6x4':pad(frame+1))+'.png';
+ pngCanvas(selected,style,frame,scale,sheet).toBlob(blob=>{if(blob)saveFile(blob,name);else notify('画像の書き出しに失敗しました')},'image/png')
+}
+// GIF89a: a shared palette, transparent index 0, restore background after each frame.
+// Reset LZW before 10-bit codes are needed, keeping the encoder compact and deterministic.
+function encodeGIF(m,s,k){
+ const n=styles[s][1],w=n*k,colors=new Map([[0,0]]),frames=[];
+ for(let f=0;f<24;f++){
+   const pix=render(m.draw,s,f).data,ids=new Uint8Array(n*n);
+   for(let p=0;p<ids.length;p++){
+     const rgba=pix[p*4+3]?0x1000000+pix[4*p]*65536+pix[4*p+1]*256+pix[4*p+2]:0;
+     if(!colors.has(rgba))colors.set(rgba,colors.size);
+     ids[p]=colors.get(rgba)
+   }
+   frames.push(ids)
+ }
+ if(colors.size>256)throw Error('GIF palette');
+ const out=[],byte=v=>out.push(v&255),word=v=>{byte(v);byte(v>>8)},text=v=>{for(const c of v)byte(c.charCodeAt(0))};
+ text('GIF89a');word(w);word(w);out.push(247,0,0);
+ for(const color of colors.keys()){byte(color>>16);byte(color>>8);byte(color)}
+ for(let i=colors.size;i<256;i++)out.push(0,0,0);
+ out.push(33,255,11);text('NETSCAPE2.0');out.push(3,1,0,0,0);
+ frames.forEach((ids,f)=>{
+   out.push(33,249,4,9);word(Math.round((f+1)*100/m.fps)-Math.round(f*100/m.fps));out.push(0,0,44);
+   word(0);word(0);word(w);word(w);out.push(0,8);
+   let dict=new Map(),index=258,acc=0,bits=0,prev=-1,block=[];
+   function put(v){block.push(v&255);if(block.length===255){out.push(255,...block);block=[]}}
+   function code(v){acc|=v<<bits;bits+=9;while(bits>=8){put(acc);acc>>>=8;bits-=8}}
+   code(256);
+   for(let y=0;y<w;y++)for(let x=0;x<w;x++){
+     const v=ids[Math.floor(y/k)*n+Math.floor(x/k)];
+     if(prev===-1){prev=v;continue}
+     const key=prev*256+v,found=dict.get(key);
+     if(found!==undefined){prev=found;continue}
+     code(prev);
+     if(index<508)dict.set(key,index++);else{code(256);dict.clear();index=258}
+     prev=v
+   }
+   code(prev);code(257);if(bits)put(acc);
+   if(block.length)out.push(block.length,...block);byte(0)
+ });
+ byte(59);return new Uint8Array(out)
+}
+function snippet(m,s,k,html){
+ const js='(()=>{\n'+[raster,render,paint].map(v=>v.toString()).join('\n')+'\nconst draw='+m.draw.toString()+
+ ';\nconst canvas=document.createElement("canvas");canvas.setAttribute("role","img");canvas.setAttribute("aria-label",'+JSON.stringify(m.ja)+');canvas.style.cssText="image-rendering:pixelated;width:'+styles[s][1]*k+'px";\n'+
+ '(document.currentScript?.parentElement?.tagName==="HEAD"?document.body:document.currentScript?.parentElement||document.body).append(canvas);\nlet frame=0;function step(){if(!canvas.isConnected)return;paint(canvas,draw,'+s+',frame++%24);setTimeout(step,1000/'+m.fps+')}step();return canvas;\n})();';
+ return html?'<script>\n'+js+'\n<\/script>':js
+}
+async function copyCode(html){
+ const text=snippet(selected,style,scale,html);
+ let ok=false;
+ try{await navigator.clipboard.writeText(text);ok=true}catch{
+   const area=document.createElement('textarea');area.value=text;area.style.cssText='position:absolute;top:0;opacity:0';detail.append(area);area.select();
+   try{ok=document.execCommand('copy')}catch{}area.remove()
+ }
+ if(ok)notify((html?'HTML':'JavaScript')+' をコピーしました');
+ else{$('source').value=text;$('manual').showModal();$('source').select()}
+}
+$('png').onclick=()=>exportPNG(false);$('sheet').onclick=()=>exportPNG(true);
+$('gif').onclick=()=>{
+ const el=$('gif');el.disabled=true;
+ try{saveFile(new Blob([encodeGIF(selected,style,scale)],{type:'image/gif'}),selected.id+'-'+styles[style][0]+'-'+scale+'x.gif')}
+ catch{notify('GIF の書き出しに失敗しました')}finally{el.disabled=false}
+};
+$('jsCopy').onclick=()=>copyCode(false);$('htmlCopy').onclick=()=>copyCode(true);
+$('offline').onclick=()=>saveFile(new Blob([standalone],{type:'text/html;charset=utf-8'}),'med-pixel-atlas.html');
+refresh();requestAnimationFrame(tick);
+</script>
+</body>
+</html>
