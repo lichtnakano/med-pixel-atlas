@@ -1,0 +1,183 @@
+MED PIXEL ATLAS v2   |   STATIC ARTWORK AUDIT
+HTML SHA-256  54cbd0ad0ea015e65c043ac9847f14b769654455afaa5a9a7b735fcf59593c31
+Strict matrices, independent palette scan, border and alpha checks, SVG round trip, PNG scaling.
+Styles: 8bit / 16bit / 1bit   |   NES 54/54 unique   |   RGB555: 32 levels/channel
+解剖・臓器  8
+細胞・組織・発生  9
+微生物・免疫  8
+外科・手技  10
+医療機器・検査  10
+薬剤・臨床  10
+
+ID                   STYLE   PIXELS     COLORS   INK PX   RESULT
+heart                8bit    16x16      4/4      142      PASS
+heart                16bit   32x32      13/15    553      PASS
+heart                1bit    32x32      1/1      257      PASS
+lungs                8bit    16x16      4/4      122      PASS
+lungs                16bit   32x32      11/15    445      PASS
+lungs                1bit    32x32      1/1      230      PASS
+brain                8bit    16x16      4/4      136      PASS
+brain                16bit   32x32      8/15     482      PASS
+brain                1bit    32x32      1/1      224      PASS
+liver                8bit    16x16      4/4      99       PASS
+liver                16bit   32x32      12/15    401      PASS
+liver                1bit    32x32      1/1      176      PASS
+kidney               8bit    16x16      4/4      83       PASS
+kidney               16bit   32x32      12/15    425      PASS
+kidney               1bit    32x32      1/1      191      PASS
+stomach              8bit    16x16      4/4      90       PASS
+stomach              16bit   32x32      8/15     411      PASS
+stomach              1bit    32x32      1/1      171      PASS
+colon                8bit    16x16      4/4      109      PASS
+colon                16bit   32x32      6/15     465      PASS
+colon                1bit    32x32      1/1      258      PASS
+femur                8bit    16x16      3/4      80       PASS
+femur                16bit   32x32      5/15     273      PASS
+femur                1bit    32x32      1/1      147      PASS
+rbc                  8bit    16x16      4/4      112      PASS
+rbc                  16bit   32x32      6/15     530      PASS
+rbc                  1bit    32x32      1/1      221      PASS
+neutrophil           8bit    16x16      4/4      155      PASS
+neutrophil           16bit   32x32      10/15    615      PASS
+neutrophil           1bit    32x32      1/1      304      PASS
+lymphocyte           8bit    16x16      4/4      149      PASS
+lymphocyte           16bit   32x32      11/15    598      PASS
+lymphocyte           1bit    32x32      1/1      287      PASS
+platelet             8bit    16x16      3/4      87       PASS
+platelet             16bit   32x32      7/15     336      PASS
+platelet             1bit    32x32      1/1      187      PASS
+neuron               8bit    16x16      4/4      66       PASS
+neuron               16bit   32x32      8/15     238      PASS
+neuron               1bit    32x32      1/1      192      PASS
+dna                  8bit    16x16      3/4      76       PASS
+dna                  16bit   32x32      9/15     365      PASS
+dna                  1bit    32x32      1/1      272      PASS
+mitochondrion        8bit    16x16      4/4      94       PASS
+mitochondrion        16bit   32x32      7/15     453      PASS
+mitochondrion        1bit    32x32      1/1      197      PASS
+alveoli              8bit    16x16      4/4      91       PASS
+alveoli              16bit   32x32      10/15    466      PASS
+alveoli              1bit    32x32      1/1      237      PASS
+mitosis              8bit    16x16      4/4      168      PASS
+mitosis              16bit   32x32      10/15    563      PASS
+mitosis              1bit    32x32      1/1      230      PASS
+bacillus             8bit    16x16      3/4      90       PASS
+bacillus             16bit   32x32      8/15     375      PASS
+bacillus             1bit    32x32      1/1      210      PASS
+staphylococcus       8bit    16x16      3/4      113      PASS
+staphylococcus       16bit   32x32      5/15     440      PASS
+staphylococcus       1bit    32x32      1/1      248      PASS
+streptococcus        8bit    16x16      2/4      59       PASS
+streptococcus        16bit   32x32      5/15     259      PASS
+streptococcus        1bit    32x32      1/1      147      PASS
+virus                8bit    16x16      3/4      99       PASS
+virus                16bit   32x32      12/15    459      PASS
+virus                1bit    32x32      1/1      274      PASS
+phage                8bit    16x16      4/4      64       PASS
+phage                16bit   32x32      12/15    246      PASS
+phage                1bit    32x32      1/1      157      PASS
+igg                  8bit    16x16      3/4      76       PASS
+igg                  16bit   32x32      12/15    338      PASS
+igg                  1bit    32x32      1/1      193      PASS
+macrophage           8bit    16x16      3/4      144      PASS
+macrophage           16bit   32x32      11/15    543      PASS
+macrophage           1bit    32x32      1/1      268      PASS
+yeast                8bit    16x16      4/4      81       PASS
+yeast                16bit   32x32      12/15    369      PASS
+yeast                1bit    32x32      1/1      175      PASS
+scalpel              8bit    16x16      4/4      49       PASS
+scalpel              16bit   32x32      7/15     180      PASS
+scalpel              1bit    32x32      1/1      102      PASS
+hemostat             8bit    16x16      2/4      67       PASS
+hemostat             16bit   32x32      6/15     204      PASS
+hemostat             1bit    32x32      1/1      132      PASS
+holder               8bit    16x16      3/4      64       PASS
+holder               16bit   32x32      9/15     241      PASS
+holder               1bit    32x32      1/1      187      PASS
+scissors             8bit    16x16      3/4      67       PASS
+scissors             16bit   32x32      6/15     264      PASS
+scissors             1bit    32x32      1/1      184      PASS
+forceps              8bit    16x16      3/4      51       PASS
+forceps              16bit   32x32      6/15     244      PASS
+forceps              1bit    32x32      1/1      136      PASS
+endoscope            8bit    16x16      4/4      58       PASS
+endoscope            16bit   32x32      8/15     328      PASS
+endoscope            1bit    32x32      1/1      210      PASS
+robot                8bit    16x16      4/4      73       PASS
+robot                16bit   32x32      9/15     343      PASS
+robot                1bit    32x32      1/1      213      PASS
+trocar               8bit    16x16      3/4      65       PASS
+trocar               16bit   32x32      11/15    313      PASS
+trocar               1bit    32x32      1/1      196      PASS
+cautery              8bit    16x16      4/4      46       PASS
+cautery              16bit   32x32      9/15     305      PASS
+cautery              1bit    32x32      1/1      161      PASS
+lamp                 8bit    16x16      4/4      120      PASS
+lamp                 16bit   32x32      10/15    589      PASS
+lamp                 1bit    32x32      1/1      283      PASS
+stethoscope          8bit    16x16      3/4      66       PASS
+stethoscope          16bit   32x32      10/15    312      PASS
+stethoscope          1bit    32x32      1/1      223      PASS
+ecg                  8bit    16x16      1/4      27       PASS
+ecg                  16bit   32x32      4/15     108      PASS
+ecg                  1bit    32x32      1/1      72       PASS
+monitor              8bit    16x16      4/4      156      PASS
+monitor              16bit   32x32      10/15    639      PASS
+monitor              1bit    32x32      1/1      430      PASS
+microscope           8bit    16x16      3/4      83       PASS
+microscope           16bit   32x32      9/15     407      PASS
+microscope           1bit    32x32      1/1      255      PASS
+ct                   8bit    16x16      3/4      104      PASS
+ct                   16bit   32x32      10/15    480      PASS
+ct                   1bit    32x32      1/1      255      PASS
+mri                  8bit    16x16      4/4      153      PASS
+mri                  16bit   32x32      11/15    662      PASS
+mri                  1bit    32x32      1/1      326      PASS
+syringe              8bit    16x16      3/4      52       PASS
+syringe              16bit   32x32      9/15     254      PASS
+syringe              1bit    32x32      1/1      155      PASS
+infusion             8bit    16x16      4/4      75       PASS
+infusion             16bit   32x32      8/15     350      PASS
+infusion             1bit    32x32      1/1      180      PASS
+aed                  8bit    16x16      4/4      158      PASS
+aed                  16bit   32x32      10/15    663      PASS
+aed                  1bit    32x32      1/1      314      PASS
+chest-xray           8bit    16x16      3/4      132      PASS
+chest-xray           16bit   32x32      6/15     672      PASS
+chest-xray           1bit    32x32      1/1      492      PASS
+capsule              8bit    16x16      4/4      97       PASS
+capsule              16bit   32x32      11/15    487      PASS
+capsule              1bit    32x32      1/1      251      PASS
+tablet               8bit    16x16      3/4      141      PASS
+tablet               16bit   32x32      5/15     544      PASS
+tablet               1bit    32x32      1/1      203      PASS
+ptp                  8bit    16x16      4/4      154      PASS
+ptp                  16bit   32x32      7/15     668      PASS
+ptp                  1bit    32x32      1/1      306      PASS
+vial                 8bit    16x16      3/4      116      PASS
+vial                 16bit   32x32      9/15     429      PASS
+vial                 1bit    32x32      1/1      247      PASS
+tube                 8bit    16x16      4/4      57       PASS
+tube                 16bit   32x32      11/15    330      PASS
+tube                 1bit    32x32      1/1      216      PASS
+blood                8bit    16x16      4/4      119      PASS
+blood                16bit   32x32      10/15    467      PASS
+blood                1bit    32x32      1/1      330      PASS
+ambulance            8bit    16x16      4/4      112      PASS
+ambulance            16bit   32x32      13/15    520      PASS
+ambulance            1bit    32x32      1/1      317      PASS
+doctor               8bit    16x16      4/4      125      PASS
+doctor               16bit   32x32      12/15    522      PASS
+doctor               1bit    32x32      1/1      330      PASS
+surgeon              8bit    16x16      4/4      135      PASS
+surgeon              16bit   32x32      8/15     662      PASS
+surgeon              1bit    32x32      1/1      422      PASS
+nurse                8bit    16x16      3/4      126      PASS
+nurse                16bit   32x32      14/15    589      PASS
+nurse                1bit    32x32      1/1      360      PASS
+8bit  16x16  colors excl. alpha: 1-4 (limit 4)   55/55
+16bit  32x32  colors excl. alpha: 4-14 (limit 15)   55/55
+1bit  32x32  colors excl. alpha: 1-1 (limit 1)   55/55
+contact-sheet.png  1344x4777  4x nearest
+
+ALL PASS  165/165   errors=0

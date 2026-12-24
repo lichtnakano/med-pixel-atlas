@@ -1,0 +1,7 @@
+Chrome 159.0.8154.113  local file / offline
+PASS search JP/EN/abbreviations, 6 categories, favorites after reload, no-match/reset
+PASS exact canvas and real PNG decode 165/165
+PASS 5 zoom levels, 5 backgrounds, 5 PNG downloads and SVG
+透過PNGをコピーしました。スライドに貼り付けられます。
+PASS clipboard pixel-perfect PNG 512x512, HTML and JS snippets
+PASS style, palette, help, zero remote requests or runtime errors
